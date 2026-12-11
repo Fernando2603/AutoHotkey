@@ -1,0 +1,91 @@
+%YAML 1.2
+---
+# References official sublime python
+# where it does qualified or unqualified names
+include:
+  - ./builtin-class.sublime-syntax-fragment
+  - ./builtin-exception.sublime-syntax-fragment
+  - ./builtin-function.sublime-syntax-fragment
+  - ./builtin-variable.sublime-syntax-fragment
+  - ./illegal-name.sublime-syntax-fragment
+  - ./member-access.sublime-syntax-fragment
+  - ./item-access.sublime-syntax-fragment
+
+variables:
+  # https://www.autohotkey.com/docs/v2/Concepts.htm#names
+  identifier_start: (?:[_a-zA-Z\P{ASCII}])
+  identifier_part: (?:[_a-zA-Z0-9\P{ASCII}])
+  identifier_break: (?!{{identifier_part}})
+  identifier_name: (?:{{identifier_start}}{{identifier_part}}*{{identifier_break}})
+
+contexts:
+  identifiers:
+    - match: (?={{member_name}}\s*\.)
+      push: identifier-path
+    - match: (?={{identifier_name}}(?!{{builtin_variables}})\()
+      push: [function-call-argument-list, identifier-name]
+    - match: (?={{identifier_name}})
+      push: identifier-name
+
+  identifier-path:
+    - meta_scope: meta.path.ahk
+    - include: line-comment
+
+    - match: \.(?={{member_name}}|%)
+      scope: punctuation.accessor.dot.ahk
+      push: member-access
+
+    - include: item-access
+
+    - match: (?={{identifier_name}}\()
+      push: [function-call-argument-list, identifier-path-name]
+
+    - include: identifier-path-name
+    - include: immediately-pop
+
+  identifier-name:
+    - include: builtin-class
+    - include: builtin-exception
+    - include: builtin-function
+    - include: builtin-variable
+    - include: class-variable
+    - include: access-modifier
+    - include: illegal-name
+    - include: generic-name
+    - include: immediately-pop
+
+  identifier-path-name:
+    - include: illegal-name
+    - include: generic-name
+    - include: immediately-pop
+
+  class-variable:
+    - match: (?i:this)\b
+      scope: variable.language.this.ahk
+      pop: 1
+
+    - match: (?i:super)\b
+      scope: variable.language.super.ahk
+      pop: 1
+
+  access-modifier:
+    - match: (?i:static)\b
+      scope: storage.modifier.access.static.ahk
+      pop: 1
+
+    - match: (?i:global)\b
+      scope: storage.modifier.access.global.ahk
+      pop: 1
+
+    - match: (?i:local)\b
+      scope: storage.modifier.access.local.ahk
+      pop: 1
+
+  generic-name:
+    - match: '{{identifier_name}}(?=\()'
+      scope: variable.function.ahk
+      pop: 1
+
+    - match: '{{identifier_name}}'
+      scope: variable.other.readwrite.ahk
+      pop: 1

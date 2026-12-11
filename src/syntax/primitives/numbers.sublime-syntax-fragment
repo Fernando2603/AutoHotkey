@@ -1,0 +1,45 @@
+%YAML 1.2
+---
+# https://www.autohotkey.com/docs/v2/Concepts.htm#numbers
+#
+# AutoHotkey supports these number formats:
+#  - Decimal integers, such as 123, 00123 or -1.
+#  - Hexadecimal integers, such as 0x7B, 0x007B or -0x1.
+#  - Decimal floating-point numbers, such as 3.14159.
+
+variables:
+  digits: '[0-9]'
+  exponent: (?:[eE][-+]?{{digits}}+)
+
+contexts:
+  numbers:
+    - include: hexadecimal
+    - include: float
+    - include: integer
+
+  hexadecimal:
+    - match: (0[xX])(\h+){{identifier_break}}
+      scope: meta.number.integer.hexadecimal.ahk
+      captures:
+        1: constant.numeric.base.ahk
+        2: constant.numeric.value.ahk
+      push: illegal-assignment
+
+    - match: (0[xX])({{identifier_part}}*)
+      scope: meta.number.integer.hexadecimal.ahk
+      captures:
+        1: constant.numeric.base.ahk
+        2: invalid.illegal.digit.ahk
+      push: illegal-assignment
+
+  float:
+    - match: '{{digits}}+(?:(\.)(?:{{digits}}+)?{{exponent}}?|{{exponent}}){{identifier_break}}'
+      scope: meta.number.float.decimal.ahk constant.numeric.value.ahk
+      captures:
+        1: punctuation.separator.decimal.ahk
+      push: illegal-assignment
+
+  integer:
+    - match: '{{digits}}+{{identifier_break}}'
+      scope: meta.number.integer.decimal.ahk constant.numeric.value.ahk
+      push: illegal-assignment

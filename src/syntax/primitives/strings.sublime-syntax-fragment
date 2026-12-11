@@ -1,0 +1,134 @@
+%YAML 1.2
+---
+# https://www.autohotkey.com/docs/v2/Scripts.htm#continuation-section
+# NOTE: cannot use \1 backref on string to match continuation closing
+contexts:
+  meta-single-quoted-string: !meta meta.string.ahk string.quoted.single.ahk
+  meta-double-quoted-string: !meta meta.string.ahk string.quoted.double.ahk
+
+  strings:
+    - include: single-quoted-string
+    - include: double-quoted-string
+
+  single-quoted-string:
+    - match: "'"
+      scope: punctuation.definition.string.begin.ahk
+      push: [meta-single-quoted-string, single-quoted-string-content]
+
+  double-quoted-string:
+    - match: '"'
+      scope: punctuation.definition.string.begin.ahk
+      push: [meta-double-quoted-string, double-quoted-string-content]
+
+  # ---------------------------------------------------------------------------
+  # Shared (quote independent)
+  # ---------------------------------------------------------------------------
+  quoted-string-common:
+    - include: expect-line-comment-on-string
+    - include: string-character-escape
+
+  # On non escapeable character, AHK just fallback to the escaped character, example: `: -> :
+  string-character-escape:
+    - match: \`.
+      scope: constant.character.escape.ahk
+
+  string-continuation-or-pop-common:
+    - match: ^{{space}}*(?=;)
+      push:
+        - include: expect-line-comment-on-string
+        - include: eol-pop
+    - match: ^(?!{{space}}*\()
+      pop: 2
+    - match: (?=\S)
+      pop: 2
+
+  string-continuation-options:
+    - clear_scopes: 1
+    - include: eol-pop
+    - include: line-comment
+    - match: '(?i:\bJoin\S*)'
+      scope: support.constant.option.continuation.ahk
+
+    - match: '(?i:\b(?:LTrim0?|RTrim0?|Comments?|Com|C)\b)'
+      scope: support.constant.option.continuation.ahk
+
+    - match: \S+
+      scope: invalid.illegal.option.ahk
+
+  string-continuation-end:
+    - match: \)
+      scope: punctuation.section.continuation.end.ahk
+      set:
+        - clear_scopes: 1
+        - include: immediately-pop
+
+  string-continuation-end-unclosed:
+    - match: \)
+      scope: punctuation.section.continuation.end.ahk invalid.illegal.unclosed-string.ahk
+      set:
+        - clear_scopes: 1
+        - match: ''
+          pop: 2
+
+  expect-line-comment-on-string:
+    - match: (?<=^|{{space}}+)(?=;)
+      push:
+        - clear_scopes: 1
+        - include: line-comment
+        - include: eol-pop
+
+  # ---------------------------------------------------------------------------
+  # Single quote variants
+  # ---------------------------------------------------------------------------
+  single-quoted-string-content:
+    - match: "'"
+      scope: punctuation.definition.string.end.ahk
+      pop: 1
+    - include: quoted-string-common
+    - match: $
+      push: single-quoted-string-continuation-or-pop
+
+  single-quoted-string-continuation-or-pop:
+    - match: ^{{space}}*(?=\()
+      set: single-quoted-string-continuation
+    - include: string-continuation-or-pop-common
+
+  single-quoted-string-continuation:
+    - match: \(
+      scope: punctuation.section.continuation.begin.ahk
+      set: [single-quoted-string-continuation-body, string-continuation-options]
+
+  single-quoted-string-continuation-body:
+    - match: ^{{space}}*(?=\)(?:[^'`]|`.)*')
+      set: string-continuation-end
+    - match: ^{{space}}*(?=\))
+      set: string-continuation-end-unclosed
+    - include: string-character-escape
+
+  # ---------------------------------------------------------------------------
+  # Double quote variants
+  # ---------------------------------------------------------------------------
+  double-quoted-string-content:
+    - match: '"'
+      scope: punctuation.definition.string.end.ahk
+      pop: 1
+    - include: quoted-string-common
+    - match: $
+      push: double-quoted-string-continuation-or-pop
+
+  double-quoted-string-continuation-or-pop:
+    - match: ^{{space}}*(?=\()
+      set: double-quoted-string-continuation
+    - include: string-continuation-or-pop-common
+
+  double-quoted-string-continuation:
+    - match: \(
+      scope: punctuation.section.continuation.begin.ahk
+      set: [double-quoted-string-continuation-body, string-continuation-options]
+
+  double-quoted-string-continuation-body:
+    - match: ^{{space}}*(?=\)(?:[^"`]|`.)*")
+      set: string-continuation-end
+    - match: ^{{space}}*(?=\))
+      set: string-continuation-end-unclosed
+    - include: string-character-escape

@@ -1,0 +1,41 @@
+%YAML 1.2
+---
+variables:
+  illegal_names: !word
+    - As
+    - And
+    - Contains
+    - 'False'
+    - In
+    - Is
+    - IsSet
+    - Not
+    - Or
+    - Super
+    - 'True'
+    - Unset
+    - Break
+    - Case
+    - Catch
+    - Continue
+    - Else
+    - Finally
+    - For
+    - Global
+    - Goto
+    - If
+    - Local
+    - Loop
+    - Return
+    - Static
+    - Switch
+    - Throw
+    - Try
+    - Until
+    - While
+
+contexts:
+  illegal-name:
+    - match: '{{illegal_names}}\b'
+      scope: invalid.illegal.name.ahk
+      pop: 1

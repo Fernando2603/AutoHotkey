@@ -1,0 +1,338 @@
+[project]
+name = "autohotkey"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+  { name = "Fernando2603", email = "81207411+Fernando2603@users.noreply.github.com" },
+]
+requires-python = ">=3.14"
+dependencies = ["pydantic>=2.14.4", "pyyaml>=6.0.4", "watchfiles>=1.3.0"]
+
+[dependency-groups]
+dev = [
+  "sublime-text-stubs>=4213.1",
+  "types-pyyaml>=6.0.12.20261122",
+]
+
+[project.scripts]
+build = "autohotkey.compiler:build_syntax"
+watch = "autohotkey.watcher:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autohotkey", "src/syntax"]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.project-manager]
+project = "uv"
+script = "uv"
+
+[tool.ty.analysis]
+# allowed-unresolved-imports = []
+# replace-imports-with-any = []
+# support `# type: ignore`
+# respect-type-ignore-comments = true
+
+return-type-inference = "always" # default: never
+strict-equality-semantics = true # default: false
+strict-generic-narrowing = true  # default: false
+
+[tool.ty.rules]
+# abstract-and-final-method = "error"
+# abstract-class-instantiation = "error"
+# abstract-method-call = "error"
+# abstract-method-in-final-class = "error"
+# ambiguous-protocol-member = "warn"
+# assert-type-unspellable-subtype = "error"
+blanket-ignore-comment = "warn" # default: ignore
+# call-to-function-with-unknown-signature = "error"
+# conflicting-declarations = "error"
+# conflicting-metaclass = "error"
+# cyclic-class-definition = "error"
+# cyclic-type-alias-definition = "error"
+# deprecated = "warn"
+disjoint-cast = "warn" # default: ignore
+# disjoint-type-is-narrowing = "error"
+# division-by-zero = "ignore"
+# duplicate-base = "error"
+# duplicate-kw-only = "error"
+dynamic-function-decorator-return = "warn" # default: ignore
+# escape-character-in-forward-annotation = "error"
+# experimental-syntax = "warn"
+# final-on-non-method = "error"
+# final-without-value = "error"
+# implicit-string-concatenation-in-annotation = "error"
+# import-not-found = "error"
+# incompatible-attribute-override = "error"
+# incompatible-method-override = "error"
+# incompatible-mutable-override = "error"
+# incompatible-property-override = "error"
+# inconsistent-mro = "error"
+# inconsistent-overload-decorator = "error"
+# inconsistent-overload-implementation = "error"
+# index-out-of-bounds = "error"
+# ineffective-final = "warn"
+# instance-layout-conflict = "error"
+# invalid-argument-type = "error"
+# invalid-assignment = "error"
+# invalid-attribute-access = "error"
+# invalid-await = "error"
+# invalid-base = "error"
+# invalid-context-manager = "error"
+# invalid-dataclass = "error"
+# invalid-dataclass-field-order = "error"
+# invalid-dataclass-override = "error"
+# invalid-dataclass-post-init = "error"
+# invalid-declaration = "error"
+# invalid-enum-member-annotation = "warn"
+# invalid-exception-caught = "error"
+# invalid-explicit-override = "error"
+# invalid-explicit-return = "error"
+# invalid-frozen-dataclass-subclass = "error"
+# invalid-generator-return-type = "error"
+# invalid-generic-class = "error"
+# invalid-generic-enum = "error"
+# invalid-ignore-comment = "warn"
+# invalid-implicit-return = "error"
+# invalid-implicit-return-in-function-with-stub-only = "error"
+# invalid-init-type-variable = "error"
+# invalid-legacy-positional-parameter = "ignore"
+# invalid-legacy-type-variable = "error"
+# invalid-match-pattern = "error"
+# invalid-metaclass = "error"
+# invalid-module-getattr-call = "error"
+# invalid-named-tuple = "error"
+# invalid-named-tuple-override = "warn"
+# invalid-newtype = "error"
+# invalid-parameter-default = "error"
+# invalid-paramspec = "error"
+# invalid-protocol = "error"
+# invalid-raise = "error"
+# invalid-super-argument = "error"
+# invalid-syntax-in-forward-annotation = "error"
+# invalid-total-ordering = "error"
+# invalid-type-alias-type = "error"
+# invalid-type-arguments = "error"
+# invalid-type-checking-constant = "error"
+# invalid-type-form = "error"
+# invalid-type-guard-definition = "error"
+# invalid-type-variable-bound = "error"
+# invalid-type-variable-constraints = "error"
+# invalid-type-variable-default = "error"
+# invalid-typed-dict-field = "error"
+# invalid-typed-dict-header = "error"
+# invalid-typed-dict-key = "error"
+# invalid-typed-dict-statement = "error"
+# invalid-yield = "error"
+# isinstance-against-protocol = "error"
+# isinstance-against-typed-dict = "error"
+# lost-keyword-for-regular-parameter = "error"
+mismatched-enum-name = "warn"       # default: ignore
+mismatched-namedtuple-name = "warn" # default: ignore
+# mismatched-newtype-name = "warn"
+# mismatched-paramspec-name = "warn"
+mismatched-sentinel-name = "warn" # default: ignore
+# mismatched-type-alias-name = "warn"
+# mismatched-typeddict-name = "warn"
+# mismatched-typevar-name = "warn"
+# mismatched-typevartuple-name = "warn"
+# mismatched-overload-decorator = "error"
+# missing-argument = "error"
+# missing-attribute = "error"
+missing-direct-dependency = "warn" # default: ignore
+# missing-module-member = "error"
+# missing-overload-implementation = "error"
+missing-override-decorator = "warn" # default: ignore
+# missing-slot = "error"
+missing-type-argument = "warn" # default: ignore
+# missing-typed-dict-key = "error"
+# missing-union-attribute = "error"
+# no-matching-overload = "error"
+# non-callable-init-subclass = "error"
+# non-literal-typed-dict-key = "error"
+# not-callable = "error"
+# not-iterable = "error"
+# not-subscriptable = "error"
+# override-of-final-method = "error"
+# override-of-final-variable = "error"
+# parameter-already-assigned = "error"
+# positional-only-parameter-as-kwarg = "error"
+# possibly-missing-attribute = "ignore"
+# possibly-missing-implicit-call = "warn"
+# possibly-missing-import = "ignore"
+# possibly-missing-submodule = "warn"
+possibly-unresolved-reference = "warn" # default: ignore
+# pydantic-discarded-extra-argument = "warn"
+# raw-string-type-annotation = "error"
+# redundant-cast = "warn"
+# redundant-condition = "warn"
+# redundant-condition-strict = "ignore"
+# redundant-final-classvar = "warn"
+# renamed-rule-in-ignore-comment = "warn"
+# shadowed-type-variable = "error"
+# single-overload = "warn"
+# static-assert-error = "error"
+# subclass-of-dataclass-with-order = "warn"
+# subclass-of-final-class = "error"
+# super-call-in-named-tuple-method = "error"
+# suspicious-type-is-narrowing = "warn"
+# too-many-positional-argument = "error"
+# truthiness-test-of-callable = "warn"
+# truthiness-test-of-iterable = "warn"
+truthiness-test-of-none-union = "warn" # default: ignore
+# type-assertion-failure = "error"
+# unavailable-implicit-super-arguments = "error"
+# unbound-type-variable = "error"
+# undefined-reveal = "warn"
+# unknown-argument = "error"
+# unknown-rule-in-ignore-comment = "warn"
+# unknown-typed-dict-constructor-key = "error"
+# unresolved-global = "warn"
+# unresolved-reference = "error"
+unsound-assignment = "warn" # default: ignore
+unsound-return = "warn"     # default: ignore
+unsound-yield = "warn"      # default: ignore
+# unsupported-base = "warn"
+# unsupported-bool-conversion = "error"
+# unsupported-dynamic-base = "ignore"
+# unsupported-operator = "error"
+# unused-awaitable = "warn"
+# unused-ignore-comment = "warn"
+# unused-type-ignore-comment = "warn"
+# useless-overload-body = "warn"
+# zero-stepsize-in-slice = "error"
+
+
+[tool.pyright]
+pythonVersion = "3.14"
+typeCheckingMode = "strict"
+
+strictListInference = true
+strictDictionaryInference = true
+strictSetInference = true
+analyzeUnannotatedFunctions = true
+strictParameterNoneValue = true
+enableTypeIgnoreComments = true
+enableReachabilityAnalysis = true
+deprecateTypingAliases = true
+useLibraryCodeForTypes = true
+reportMissingTypeStubs = false
+
+[tool.ruff]
+line-length = 100
+indent-width = 2
+target-version = "py314"
+
+[tool.ruff.lint]
+preview = true
+select = [
+  # "AIR",   # Airflow — never use it
+  # "ERA",   # eradicate — comment out code are fine
+  "FAST",  # FastAPI
+  "YTT",   # flake8-2020 version parsing.
+  "ANN",   # flake8-annotations
+  "ASYNC", # flake8-async
+  "S",     # flake8-bandit — security
+  "BLE",   # flake8-blind-except
+  "FBT",   # flake8-boolean-trap
+  "B",     # flake8-bugbear — common bug patterns
+  "A",     # flake8-builtins
+  "COM",   # flake8-commas
+  "C4",    # flake8-comprehensions — cleaner list/dict/set comps
+  # "CPY",   # flake8-copyright — unused on private project
+  "DTZ", # flake8-datetimez
+  # "DJ",    # flake8-django — never use it
+  "EM",  # flake8-errmsg
+  "EXE", # flake8-executable
+  # "FIX",   # flake8-fixme — never use it
+  "FA", # flake8-future-annotations
+  # "INT",   # flake8-gettext — never use it
+  "ISC", # flake8-implicit-str-concat
+  # "ICN",   # flake8-import-conventions — not that important
+  "LOG", # flake8-logging — never use logging, maybe later if i learn it
+  "G",   # flake8-logging-format — never use logging, maybe later if i learn it
+  "INP", # flake8-no-pep420
+  "PIE", # flake8-pie — misc cleanups (unnecessary pass, etc.)
+  # "T20",   # flake8-print — still use print as fast debugger
+  "PYI",  # flake8-pyi
+  "PT",   # flake8-pytest-style
+  "Q",    # flake8-quotes
+  "RSE",  # flake8-raise — raise statement cleanup
+  "RET",  # flake8-return — unnecessary else after return, etc.
+  "SLF",  # flake8-self
+  "SIM",  # flake8-simplify — simplify conditions and branches
+  "SLOT", # flake8-slot
+  "TID",  # flake8-tidy-imports
+  # "TD",    # flake8-todos — never use it like FIX: flake8-fixme
+  "TC",  # type-checking imports — TYPE_CHECKING block management
+  "ARG", # flake8-unused-arguments
+  "PTH", # flake8-use-pathlib — replace os.path with pathlib.Path
+  "FLY", # flynt
+  "I",   # isort — import ordering
+  "C90", # mccabe
+  # "NPY",   # NumPy-specific rules, not used frequently but nice to have
+  "PD",   # pandas-vet
+  "N",    # pep8-anaming
+  "PERF", # Perflint — performance antipatterns
+  "E",    # pycodestyle errors
+  "W",    # pycodestyle warnings
+  "DOC",  # pydoclint
+  "D",    # pydocstyle # can be frustating on migrate project
+  "F",    # pyflakes — unused imports, undefined names
+  "PGH",  # pygrep-hooks
+  "PLC",  # pylint convention — useless aliases, iteration issues
+  "PLE",  # pylint errors — actual bugs (bad format, duplicate enum)
+  "PLR",  # pylint refactor
+  "PLW",  # pylint warnings — self-assign, missing __hash__, etc.
+  "UP",   # pyupgrade — modernize syntax (Optional → |, etc.)
+  "FURB", # refurb — modernize outdated patterns
+  "RUF",  # ruff-specific rules
+  "TRY",  # tryceratops
+]
+
+ignore = [
+  # format not compatible, ruff ignore recommended
+  "missing-trailing-comma",
+  "single-line-implicit-string-concatenation",
+
+  # RUF
+  "noqa-comments",
+
+  # E
+  "indentation-with-invalid-multiple",
+
+  # D
+  "undocumented-public-module",
+  "undocumented-public-class",
+  "undocumented-public-method",
+  "undocumented-public-function",
+  "undocumented-public-package",
+  "undocumented-magic-method",
+  "undocumented-public-nested-class",
+  "undocumented-public-init",
+
+  # S
+  "hardcoded-sql-expression", # hardcoded-sql-expression
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["assert"] # allow assert in pytest tests
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pyproject-fmt]
+indent = 2

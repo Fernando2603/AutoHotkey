@@ -1,0 +1,161 @@
+%YAML 1.2
+---
+variables:
+  builtin_variables: !word
+    # Special
+    - A_Space
+    - A_Tab
+
+    # Script Properties
+    - A_AhkPath
+    - A_AhkVersion
+    - A_Args
+    - A_InitialWorkingDir
+    - A_IsCompiled
+    - A_LineFile
+    - A_LineNumber
+    - A_ScriptDir
+    - A_ScriptFullPath
+    - A_ScriptHwnd
+    - A_ScriptName
+    - A_ThisFunc
+    - A_WorkingDir
+
+    # Date and Time
+    - A_DD
+    - A_DDD
+    - A_DDDD
+    - A_Hour
+    - A_MM
+    - A_MMM
+    - A_MMMM
+    - A_MSec
+    - A_Min
+    - A_Now
+    - A_NowUTC
+    - A_Sec
+    - A_TickCount
+    - A_WDay
+    - A_YDay
+    - A_YWeek
+    - A_YYYY
+
+    # Script Settings
+    - A_AllowMainWindow
+    - A_ControlDelay
+    - A_CoordModeCaret
+    - A_CoordModeMenu
+    - A_CoordModeMouse
+    - A_CoordModePixel
+    - A_CoordModeToolTip
+    - A_DefaultMouseSpeed
+    - A_DetectHiddenText
+    - A_DetectHiddenWindows
+    - A_FileEncoding
+    - A_IconFile
+    - A_IconHidden
+    - A_IconNumber
+    - A_IconTip
+    - A_IsCritical
+    - A_IsPaused
+    - A_IsSuspended
+    - A_KeyDelay
+    - A_KeyDelayPlay
+    - A_KeyDuration
+    - A_KeyDurationPlay
+    - A_ListLines
+    - A_MenuMaskKey
+    - A_MouseDelay
+    - A_MouseDelayPlay
+    - A_RegView
+    - A_SendLevel
+    - A_SendMode
+    - A_StoreCapsLockMode
+    - A_TitleMatchMode
+    - A_TitleMatchModeSpeed
+    - A_TrayMenu
+    - A_WinDelay
+
+    # User Idle Time
+    - A_TimeIdle
+    - A_TimeIdleKeyboard
+    - A_TimeIdleMouse
+    - A_TimeIdlePhysical
+
+    # Hotkeys, Hotstrings, and Custom Menu Items
+    - A_EndChar
+    - A_HotkeyInterval
+    - A_HotkeyModifierTimeout
+    - A_MaxHotkeysPerInterval
+    - A_PriorHotkey
+    - A_PriorKey
+    - A_ThisHotkey
+    - A_TimeSincePriorHotkey
+    - A_TimeSinceThisHotkey
+
+    # Operating System and User Info
+    - A_AppData
+    - A_AppDataCommon
+    - A_ComSpec
+    - A_ComputerName
+    - A_Desktop
+    - A_DesktopCommon
+    - A_Is64bitOS
+    - A_IsAdmin
+    - A_Language
+    - A_MyDocuments
+    - A_OSVersion
+    - A_ProgramFiles
+    - A_Programs
+    - A_ProgramsCommon
+    - A_PtrSize
+    - A_ScreenDPI
+    - A_ScreenHeight
+    - A_ScreenWidth
+    - A_StartMenu
+    - A_StartMenuCommon
+    - A_Startup
+    - A_StartupCommon
+    - A_Temp
+    - A_UserName
+    - A_WinDir
+
+    # Misc
+    - A_Clipboard
+    - A_Cursor
+    - A_EventInfo
+    - A_LastError
+
+    # Loop
+    - A_Index
+    - A_LoopField
+    - A_LoopFileAttrib
+    - A_LoopFileDir
+    - A_LoopFileExt
+    - A_LoopFileFullPath
+    - A_LoopFileIsDir
+    - A_LoopFileName
+    - A_LoopFilePath
+    - A_LoopFileShortName
+    - A_LoopFileShortPath
+    - A_LoopFileSize
+    - A_LoopFileSizeKB
+    - A_LoopFileSizeMB
+    - A_LoopFileTimeAccessed
+    - A_LoopFileTimeCreated
+    - A_LoopFileTimeModified
+    - A_LoopReadLine
+    - A_LoopRegKey
+    - A_LoopRegName
+    - A_LoopRegTimeModified
+    - A_LoopRegType
+
+contexts:
+  builtin-variable:
+    - match: '{{builtin_variables}}(?=\()'
+      scope: support.variable.builtin.ahk invalid.illegal.ahk
+      pop: 1
+
+    - match: '{{builtin_variables}}\b'
+      scope: support.variable.builtin.ahk
+      pop: 1

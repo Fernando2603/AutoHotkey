@@ -1,0 +1,11 @@
+%YAML 1.2
+---
+contexts:
+  booleans:
+    - match: (?i:true){{identifier_break}}
+      scope: constant.language.boolean.true.ahk
+      push: illegal-assignment
+
+    - match: (?i:false){{identifier_break}}
+      scope: constant.language.boolean.false.ahk
+      push: illegal-assignment

@@ -1,0 +1,34 @@
+{
+  "definitions": {
+    "contexts": {
+      "enum": [
+        "immediately-pop",
+        "else-pop",
+        "eol-pop"
+      ]
+    }
+  },
+  "variables": {
+    "space": "[ \t]"
+  },
+  "contexts": {
+    "immediately-pop": [
+      {
+        "match": "",
+        "pop": 1
+      }
+    ],
+    "else-pop": [
+      {
+        "match": "(?=\\S)",
+        "pop": 1
+      }
+    ],
+    "eol-pop": [
+      {
+        "match": "$",
+        "pop": 1
+      }
+    ]
+  }
+}

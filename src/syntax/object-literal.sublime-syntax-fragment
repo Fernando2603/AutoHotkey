@@ -1,0 +1,17 @@
+%YAML 1.2
+---
+variables:
+  # property_name: '{{identifier_part}}*{{identifier_break}}'
+
+contexts:
+  object-literal:
+    - match: \{
+      scope: punctuation.section.mapping.begin.ahk
+      set: object-literal-contetns
+
+  object-literal-contents:
+    - meta_scope: meta.mapping.ahk
+
+    - match: \}
+      scope: punctuation.section.mapping.end.ahk
+      pop: 1

@@ -1,0 +1,35 @@
+%YAML 1.2
+---
+variables:
+  member_name: (?:{{identifier_part}}*{{identifier_break}})
+
+contexts:
+  member-access:
+    - match: '%'
+      scope: punctuation.section.interpolation.begin.ahk
+      set: [after-expression, dynamic-deref]
+
+    - include: illegal-name
+
+    - match: (?={{member_name}}\()
+      push: [function-call-argument-list, member-name]
+
+    - include: member-name
+    - include: else-pop
+    - include: eol-pop
+
+  dynamic-deref:
+    - meta_scope: meta.interpolation.ahk
+    - match: '%'
+      scope: punctuation.section.interpolation.end.ahk
+      pop: 1
+    - include: expression-in-a-group
+
+  member-name:
+    - match: '{{member_name}}(?=\()'
+      scope: variable.function.ahk
+      pop: 1
+
+    - match: '{{member_name}}'
+      scope: variable.other.readwrite.ahk
+      pop: 1

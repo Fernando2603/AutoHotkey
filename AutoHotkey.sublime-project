@@ -1,0 +1,48 @@
+{
+	"folders": [
+		{
+			"path": ".",
+		}
+	],
+	"settings": {
+		"tab_size": 2,
+		"translate_tabs_to_spaces": true,
+		"ensure_newline_at_eof_on_save": true,
+		"trim_trailing_white_space_on_save": "all",
+		"LSP": {
+			"LSP-yaml": {
+				"settings": {
+					"yaml.format.singleQuote": true,
+					"yaml.customTags": [
+						"!meta scalar:sequence",
+						"!meta mapping:sequence",
+						"!word scalar:scalar",
+						"!word sequence:scalar",
+						"!word mapping:scalar",
+						"!re sequence:scalar",
+						"!directive scalar:mapping",
+						"!directive mapping:mapping"
+					],
+					"yaml.schemas": {
+						"AutoHotkey/src/schema/sublime-syntax-root-fragment.json": [
+							"AutoHotkey/src/syntax/root.sublime-syntax-fragment"
+						],
+						"AutoHotkey/src/schema/sublime-syntax-fragment.json": [
+							"AutoHotkey/src/syntax/*.sublime-syntax-fragment",
+							"AutoHotkey/src/syntax/**/*.sublime-syntax-fragment",
+							"!AutoHotkey/src/syntax/root.sublime-syntax-fragment"
+						],
+					},
+				},
+			},
+			"LSP-basedpyright":
+			{
+				"enabled": false,
+			},
+			"LSP-ty":
+			{
+				"enabled": true,
+			},
+		},
+	},
+}

@@ -1,0 +1,37 @@
+%YAML 1.2
+---
+contexts:
+  comments:
+    - include: line-comment
+    - include: block-comment
+
+  # Semicolon starts a line comment only at BOL or after whitespace.
+  line-comment:
+    - match: (?<=^|{{space}})(\;)
+      captures:
+        1: punctuation.definition.comment.line.ahk
+      push:
+        - meta_include_prototype: false
+        - meta_scope: comment.line.ahk
+        - match: $\n?
+          pop: 1
+
+  # /* must appear at BOL (after optional whitespace);
+  # */ can appear only at BOL (code may follow on the same line) or at EOL.
+  # Unclosed /* comments out the remainder of the file.
+  block-comment:
+    - match: (?=^{{space}}*/\*)
+      set: block-comment-body
+
+  block-comment-body:
+    - match: /\*
+      scope: punctuation.definition.comment.block.ahk
+      push:
+        - meta_include_prototype: false
+        - meta_scope: comment.block.ahk
+        - match: ^{{space}}*(\*/)|(\*/){{space}}*$
+          captures:
+            1: punctuation.definition.comment.block.ahk
+            2: punctuation.definition.comment.block.ahk
+          pop: 1
+

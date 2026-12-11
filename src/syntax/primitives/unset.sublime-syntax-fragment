@@ -1,0 +1,7 @@
+%YAML 1.2
+---
+contexts:
+  unset:
+    - match: (?i:Unset){{identifier_break}}
+      scope: constant.language.unset.ahk
+      push: illegal-assignment

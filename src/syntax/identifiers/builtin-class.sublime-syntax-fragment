@@ -1,0 +1,37 @@
+%YAML 1.2
+---
+variables:
+  builtin_classes: !word
+    - Any
+    - Array
+    - BoundFunc
+    - Buffer
+    - Class
+    - ClipboardAll
+    - Closure
+    - ComObjArray
+    - ComObject
+    - ComValue
+    - ComValueRef
+    - Enumerator
+    - File
+    - Float
+    - Func
+    - Gui
+    - InputHook
+    - Integer
+    - Map
+    - Menu
+    - MenuBar
+    - Number
+    - Object
+    - Primitive
+    - RegExMatchInfo
+    - String
+    - VarRef
+
+contexts:
+  builtin-class:
+    - match: '{{builtin_classes}}\b'
+      scope: support.class.builtin.ahk
+      pop: 1

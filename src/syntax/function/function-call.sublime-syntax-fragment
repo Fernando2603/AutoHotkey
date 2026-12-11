@@ -1,0 +1,24 @@
+%YAML 1.2
+---
+contexts:
+  function-call-argument-list:
+    - meta_content_scope: meta.function-call.identifier.ahk
+    - match: \(
+      scope: punctuation.section.arguments.begin.ahk
+      set: function-call-argument-list-body
+
+  function-call-argument-list-body:
+    - meta_scope: meta.function-call.arguments.ahk
+    - match: \)
+      scope: punctuation.section.arguments.end.ahk
+      set: after-expression
+    - include: arguments
+
+  arguments:
+    - match: ','
+      scope: punctuation.separator.arguments.ahk
+    - match: \*
+      scope: keyword.operator.variadic.ahk
+    - match: '&(?={{identifier_name}})'
+      scope: keyword.operator.reference.ahk
+    - include: expression-in-a-group

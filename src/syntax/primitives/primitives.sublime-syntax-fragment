@@ -1,0 +1,26 @@
+%YAML 1.2
+---
+include:
+  - ./booleans.sublime-syntax-fragment
+  - ./unset.sublime-syntax-fragment
+  - ./strings.sublime-syntax-fragment
+  - ./numbers.sublime-syntax-fragment
+
+contexts:
+  primitives:
+    - include: booleans
+    - include: unset
+    - include: strings
+    - include: numbers
+
+  illegal-assignment:
+    - meta_include_prototype: false
+    - match: (?=\s+;)
+      pop: 1
+
+    - match: (?={{space}}*)(:=)
+      scope: invalid.illegal.assignment.ahk
+      pop: 1
+
+    - include: else-pop
+    - include: eol-pop

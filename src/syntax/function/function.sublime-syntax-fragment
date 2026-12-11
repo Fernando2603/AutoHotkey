@@ -1,0 +1,4 @@
+%YAML 1.2
+---
+include:
+  - ./function-call.sublime-syntax-fragment

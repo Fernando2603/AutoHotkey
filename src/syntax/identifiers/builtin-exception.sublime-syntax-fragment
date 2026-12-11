@@ -1,0 +1,24 @@
+%YAML 1.2
+---
+variables:
+  builtin_exceptions: !word
+    - Error
+    - MemoryError
+    - OSError
+    - TargetError
+    - TimeoutError
+    - TypeError
+    - UnsetError
+    - MemberError
+    - PropertyError
+    - MethodError
+    - UnsetItemError
+    - ValueError
+    - IndexError
+    - ZeroDivisionError
+
+contexts:
+  builtin-exception:
+    - match: '{{builtin_exceptions}}\b'
+      scope: support.class.exception.ahk
+      pop: 1

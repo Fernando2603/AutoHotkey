@@ -1,0 +1,47 @@
+%YAML 1.2
+---
+name: AutoHotkey
+scope: source.ahk
+version: 2
+
+file_extensions:
+  - ahk
+
+first_line_match: '(?i:^{{space}}*\#requires{{space}}*\bautohotkey\b)'
+
+include:
+  - ./comments.sublime-syntax-fragment
+  - ./primitives/primitives.sublime-syntax-fragment
+  - ./identifiers/identifiers.sublime-syntax-fragment
+  - ./function/function.sublime-syntax-fragment
+
+contexts:
+  main:
+    - match: ''
+      push: statements
+
+  statements:
+    - include: expression-as-a-statement
+
+  expression-as-a-statement:
+    - include: comments
+    - include: expression-common
+
+  expression-in-a-group:
+    - include: comments
+    - include: expression-common
+
+  expression-in-a-sequence:
+    - include: comments
+    - include: expression-common
+
+  expression-common:
+    - include: primitives
+    - include: identifiers
+
+  after-expression:
+    - match: (?=\()
+      scope: meta.function-call.ahk
+      set: function-call-argument-list
+    - include: item-access
+    - include: immediately-pop
