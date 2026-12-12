@@ -19,6 +19,6 @@ variables:
 
 contexts:
   builtin-exception:
-    - match: '{{builtin_exceptions}}\b'
+    - match: '{{builtin_exceptions}}{{identifier_break}}'
       scope: support.class.exception.ahk
       pop: 1

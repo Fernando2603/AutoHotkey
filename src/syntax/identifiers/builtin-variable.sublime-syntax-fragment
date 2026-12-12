@@ -156,6 +156,6 @@ contexts:
       scope: support.variable.builtin.ahk invalid.illegal.ahk
       pop: 1
 
-    - match: '{{builtin_variables}}\b'
+    - match: '{{builtin_variables}}{{identifier_break}}'
       scope: support.variable.builtin.ahk
       pop: 1

@@ -49,8 +49,16 @@
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
+      "const": "maybe-identifier-path",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
       "const": "meta-single-quoted-string",
       "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "identifier-path-content",
+      "description": "identifiers.sublime-syntax-fragment"
     },
     {
       "const": "main",
@@ -155,6 +163,10 @@
     {
       "const": "item-access-body",
       "description": "item-access.sublime-syntax-fragment"
+    },
+    {
+      "const": "identifier-path-continuation",
+      "description": "identifiers.sublime-syntax-fragment"
     },
     {
       "const": "double-quoted-string-continuation-body",

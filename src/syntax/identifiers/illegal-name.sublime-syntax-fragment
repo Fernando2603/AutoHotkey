@@ -36,6 +36,6 @@ variables:
 
 contexts:
   illegal-name:
-    - match: '{{illegal_names}}\b'
+    - match: '{{illegal_names}}{{identifier_break}}'
       scope: invalid.illegal.name.ahk
       pop: 1

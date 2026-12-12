@@ -44,9 +44,15 @@ contexts:
     - include: operators
 
   after-expression:
+    - include: comments
+
     - match: (?<!\?)(?=\()
-      scope: meta.function-call.ahk
       set: function-call-argument-list
-    - include: item-access
-    - include: maybe-unset
+
+    - match: (?<!\?)(?=\[)
+      set: item-access
+
+    - match: (?<=[^\s.])(?=\?(?=\s*(?:[,)\]}:.]|$)))
+      set: maybe-unset
+
     - include: immediately-pop

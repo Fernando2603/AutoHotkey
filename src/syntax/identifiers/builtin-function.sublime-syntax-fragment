@@ -384,6 +384,6 @@ variables:
 
 contexts:
   builtin-function:
-    - match: '{{builtin_functions}}\b'
+    - match: '{{builtin_functions}}{{identifier_break}}'
       scope: support.function.builtin.ahk
       pop: 1

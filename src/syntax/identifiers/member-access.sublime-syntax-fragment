@@ -7,14 +7,21 @@ contexts:
   member-access:
     - match: '%'
       scope: punctuation.section.interpolation.begin.ahk
-      set: [after-expression, dynamic-deref]
-
-    - include: illegal-name
+      set:
+        - after-expression
+        - dynamic-deref
 
     - match: (?={{member_name}}\()
-      push: [function-call-argument-list, member-name]
+      set:
+        - after-expression
+        - function-call-argument-list
+        - member-name
 
-    - include: member-name
+    - match: (?={{member_name}})
+      set:
+        - after-expression
+        - member-name
+
     - include: else-pop
     - include: eol-pop
 

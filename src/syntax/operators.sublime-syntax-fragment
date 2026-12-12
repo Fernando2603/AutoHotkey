@@ -22,3 +22,7 @@ contexts:
 
     - match: (?<={{space}})\.(?={{space}}|$)
       scope: keyword.operator.concatenation.ahk
+
+    # annoying as fuck for regular typing
+    # - match: (?<=\S)\.(?={{space}}|$)
+    #   scope: invalid.illegal.accessor.ahk

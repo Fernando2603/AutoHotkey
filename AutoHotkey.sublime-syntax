@@ -16,6 +16,7 @@ variables:
   identifier_part: (?:[_a-zA-Z0-9\P{ASCII}])
   identifier_break: (?!{{identifier_part}})
   identifier_name: (?:{{identifier_start}}{{identifier_part}}*{{identifier_break}})
+  path_dot: (?<={{space}}*)\.(?={{member_name}}|%)
   builtin_classes: (?i:RegExMatchInfo|ClipboardAll|ComObjArray|ComValueRef|Enumerator|BoundFunc|ComObject|InputHook|Primitive|ComValue|Closure|Integer|MenuBar|Buffer|Number|Object|String|VarRef|Array|Class|Float|File|Func|Menu|Any|Gui|Map)
   builtin_exceptions: (?i:ZeroDivisionError|UnsetItemError|PropertyError|TimeoutError|MemberError|MemoryError|MethodError|TargetError|IndexError|UnsetError|ValueError|TypeError|OSError|Error)
   builtin_functions: (?i:SetDefaultMouseSpeed|SetStoreCapsLockMode|ControlChooseString|ControlHideDropDown|ControlShowDropDown|DetectHiddenWindows|EditGetSelectedText|ControlChooseIndex|DriveGetFileSystem|EditGetCurrentLine|FileCreateShortcut|ListViewGetContent|MonitorGetWorkArea|ProcessSetPriority|SetScrollLockState|WinGetControlsHwnd|WinMinimizeAllUndo|ControlDeleteItem|ControlGetChecked|ControlGetClassNN|ControlGetEnabled|ControlGetExStyle|ControlGetVisible|ControlSetChecked|ControlSetEnabled|ControlSetExStyle|DriveGetSpaceFree|EditGetCurrentCol|HotIfWinNotActive|MonitorGetPrimary|OnClipboardChange|SetTitleMatchMode|SoundGetInterface|SysGetIPAddresses|VarSetStrCapacity|WinActivateBottom|WinGetProcessName|WinGetProcessPath|WinGetTransparent|WinSetAlwaysOnTop|WinSetTransparent|ControlGetChoice|DetectHiddenText|DriveGetCapacity|DriveGetStatusCD|EditGetLineCount|FileRecycleEmpty|HotIfWinNotExist|InstallKeybdHook|InstallMouseHook|ObjFromPtrAddRef|ProcessGetParent|ProcessWaitClose|SetCapsLockState|StatusBarGetText|WinGetTransColor|WinSetTransColor|WinWaitNotActive|ControlFindItem|ControlGetFocus|ControlGetIndex|ControlGetItems|ControlGetStyle|ControlSendText|ControlSetStyle|FileGetShortcut|GuiCtrlFromHwnd|MonitorGetCount|ObjOwnPropCount|SetControlDelay|SetNumLockState|WinGetClientPos|CallbackCreate|ControlAddItem|ControlGetHwnd|ControlGetText|ControlSetText|DriveGetSerial|DriveGetStatus|FileGetVersion|HotIfWinActive|MenuFromHandle|MonitorGetName|MouseClickDrag|ObjGetCapacity|ObjSetCapacity|ProcessGetName|ProcessGetPath|SoundGetVolume|SoundSetVolume|WinGetControls|WinMinimizeAll|ComObjConnect|ComObjFromPtr|ControlGetPos|DriveGetLabel|DriveSetLabel|FileGetAttrib|FileSetAttrib|HotIfWinExist|ObjBindMethod|ObjHasOwnProp|PixelGetColor|SetMouseDelay|SetWorkingDir|StatusBarWait|WinGetExStyle|WinMoveBottom|WinSetEnabled|WinSetExStyle|WinWaitActive|CallbackFree|ComObjActive|ControlClick|ControlFocus|DriveGetList|DriveGetType|DriveRetract|FileEncoding|ObjPtrAddRef|ProcessClose|ProcessExist|RegCreateKey|RegDeleteKey|RegExReplace|SoundGetMute|SoundGetName|SoundSetMute|WinGetIDLast|WinGetMinMax|WinSetRegion|WinWaitClose|CaretGetPos|ComObjFlags|ComObjQuery|ComObjValue|ControlHide|ControlMove|ControlSend|ControlShow|DriveUnlock|EditGetLine|FileGetSize|FileGetTime|FileInstall|FileRecycle|FileSetTime|GetKeyState|GuiFromHwnd|ImageSearch|ListHotkeys|LoadPicture|MouseGetPos|ObjOwnProps|OutputDebug|PixelSearch|PostMessage|ProcessWait|SendMessage|SetKeyDelay|SetWinDelay|TraySetIcon|WinActivate|WinGetClass|WinGetCount|WinGetStyle|WinGetTitle|WinMaximize|WinMinimize|WinSetStyle|WinSetTitle|BlockInput|ComObjType|DriveEject|FileAppend|FileDelete|FileSelect|FormatTime|GetKeyName|IL_Destroy|KeyHistory|MenuSelect|MonitorGet|MouseClick|ObjFromPtr|ObjGetBase|ObjRelease|ObjSetBase|Persistent|RegExMatch|SetRegView|StrCompare|StrReplace|VerCompare|WinGetList|WinGetText|WinMoveTop|WinRestore|ComObjGet|CoordMode|DirCreate|DirDelete|DirSelect|DriveLock|EditPaste|FileExist|GetMethod|HasMethod|HotString|IL_Create|IniDelete|IsInteger|ListLines|MouseMove|ObjAddRef|OnMessage|RegDelete|SendEvent|SendInput|SendLevel|SoundBeep|SoundPlay|SplitPath|WinActive|WinGetPID|WinGetPos|WinRedraw|ClipWait|Critical|DateDiff|DirExist|FileCopy|FileMove|FileOpen|FileRead|GetKeySC|GetKeyVK|IniWrite|InputBox|IsNumber|IsObject|IsSetRef|IsXDigit|ListVars|RegWrite|SendMode|SendPlay|SendText|SetTimer|Shutdown|StrLower|StrSplit|StrTitle|StrUpper|WinClose|WinExist|WinGetID|ComCall|DateAdd|DirCopy|DirMove|DllCall|ExitApp|HasBase|HasProp|IniRead|IsAlnum|IsAlpha|IsDigit|IsFloat|IsLower|IsSpace|IsUpper|KeyWait|OnError|RegRead|RunWait|Suspend|ToolTip|TrayTip|WinHide|WinKill|WinMove|WinShow|WinWait|EnvGet|EnvSet|Format|Hotkey|IL_Add|IsTime|MsgBox|NumGet|NumPut|ObjPtr|OnExit|Random|Reload|StrGet|StrLen|StrPtr|StrPut|SubStr|SysGet|Thread|Click|Floor|HotIf|InStr|IsSet|LTrim|Pause|Round|RTrim|RunAs|Sleep|ACos|ASin|ATan|Ceil|Edit|Exit|Send|Sort|Sqrt|Trim|Type|Abs|Chr|Cos|Exp|Log|Max|Min|Mod|Ord|Run|Sin|Tan|Ln)
@@ -52,11 +53,13 @@ contexts:
     - include: operators
 
   after-expression:
+    - include: comments
     - match: (?<!\?)(?=\()
-      scope: meta.function-call.ahk
       set: function-call-argument-list
-    - include: item-access
-    - include: maybe-unset
+    - match: (?<!\?)(?=\[)
+      set: item-access
+    - match: (?<=[^\s.])(?=\?(?=\s*(?:[,)\]}:.]|$)))
+      set: maybe-unset
     - include: immediately-pop
 
   comments:
@@ -275,27 +278,53 @@ contexts:
       push: illegal-assignment
 
   identifiers:
-    - match: (?={{member_name}}\??\s*\.)
-      push: identifier-path
-    - include: identifier
+    - match: (?={{identifier_name}})
+      branch_point: identifier-without-path
+      branch:
+        - identifier
+        - identifier-path
 
   identifier:
-    - match: (?={{identifier_name}}(?!{{builtin_variables}})\()
-      push: [function-call-argument-list, identifier-name]
+    - match: (?={{identifier_name}}\()
+      push: [maybe-identifier-path, function-call-argument-list, identifier-name]
     - match: (?={{identifier_name}})
-      push: [after-expression, identifier-name]
+      push: [maybe-identifier-path, after-expression, identifier-name]
+    - include: immediately-pop
+
+  maybe-identifier-path:
+    - include: line-comment
+    - match: (?={{path_dot}})
+      fail: identifier-without-path
+    - include: immediately-pop
 
   identifier-path:
     - meta_scope: meta.path.ahk
     - include: line-comment
-    - include: maybe-unset
+    - match: (?={{identifier_name}})
+      push: [identifier-path-continuation, after-expression, identifier-path-name]
+    - include: immediately-pop
+
+  identifier-path-content:
+    - include: line-comment
+    - match: (?={{identifier_name}})
+      set: [identifier-path-continuation, after-expression, identifier-path-name]
     - match: \.(?={{member_name}}|%)
       scope: punctuation.accessor.dot.ahk
-      push: member-access
-    - include: item-access
+      set: [identifier-path-continuation, member-access]
     - match: (?={{member_name}}\()
-      push: [function-call-argument-list, identifier-path-name]
-    - include: identifier-path-name
+      set:
+        - identifier-path-continuation
+        - function-call-argument-list
+        - identifier-path-name
+    - include: immediately-pop
+
+  identifier-path-continuation:
+    - include: line-comment
+    - match: \s*$
+      set: identifier-path-continuation
+    - match: (?={{path_dot}})
+      scope: punctuation.accessor.dot.ahk
+      set: identifier-path-content
     - include: immediately-pop
 
   identifier-name:
@@ -316,21 +345,21 @@ contexts:
     - include: immediately-pop
 
   class-variable:
-    - match: (?i:this)\b
+    - match: (?i:this){{identifier_break}}
       scope: variable.language.this.ahk
       pop: 1
-    - match: (?i:super)\b
+    - match: (?i:super){{identifier_break}}
       scope: variable.language.super.ahk
       pop: 1
 
   access-modifier:
-    - match: (?i:static)\b
+    - match: (?i:static){{identifier_break}}
       scope: storage.modifier.access.static.ahk
       pop: 1
-    - match: (?i:global)\b
+    - match: (?i:global){{identifier_break}}
       scope: storage.modifier.access.global.ahk
       pop: 1
-    - match: (?i:local)\b
+    - match: (?i:local){{identifier_break}}
       scope: storage.modifier.access.local.ahk
       pop: 1
 
@@ -343,22 +372,22 @@ contexts:
       pop: 1
 
   maybe-unset:
-    - match: (?<!\.)\?
+    - match: \?
       scope: storage.modifier.optional.ahk
-      set: after-expression
+      pop: 1
 
   builtin-class:
-    - match: '{{builtin_classes}}\b'
+    - match: '{{builtin_classes}}{{identifier_break}}'
       scope: support.class.builtin.ahk
       pop: 1
 
   builtin-exception:
-    - match: '{{builtin_exceptions}}\b'
+    - match: '{{builtin_exceptions}}{{identifier_break}}'
       scope: support.class.exception.ahk
       pop: 1
 
   builtin-function:
-    - match: '{{builtin_functions}}\b'
+    - match: '{{builtin_functions}}{{identifier_break}}'
       scope: support.function.builtin.ahk
       pop: 1
 
@@ -366,12 +395,12 @@ contexts:
     - match: '{{builtin_variables}}(?=\()'
       scope: support.variable.builtin.ahk invalid.illegal.ahk
       pop: 1
-    - match: '{{builtin_variables}}\b'
+    - match: '{{builtin_variables}}{{identifier_break}}'
       scope: support.variable.builtin.ahk
       pop: 1
 
   illegal-name:
-    - match: '{{illegal_names}}\b'
+    - match: '{{illegal_names}}{{identifier_break}}'
       scope: invalid.illegal.name.ahk
       pop: 1
 
@@ -379,10 +408,10 @@ contexts:
     - match: '%'
       scope: punctuation.section.interpolation.begin.ahk
       set: [after-expression, dynamic-deref]
-    - include: illegal-name
     - match: (?={{member_name}}\()
-      push: [function-call-argument-list, member-name]
-    - include: member-name
+      set: [after-expression, function-call-argument-list, member-name]
+    - match: (?={{member_name}})
+      set: [after-expression, member-name]
     - include: else-pop
     - include: eol-pop
 
@@ -404,10 +433,10 @@ contexts:
   item-access:
     - match: \[
       scope: punctuation.section.brackets.begin.ahk
-      push: [after-expression, item-access-body]
+      set: [after-expression, item-access-body]
 
   item-access-body:
-    - meta_scope: meta.item-access.ahk
+    - meta_scope: meta.brackets.ahk
     - match: \]
       scope: punctuation.section.brackets.end.ahk
       pop: 1

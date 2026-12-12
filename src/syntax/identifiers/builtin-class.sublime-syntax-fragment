@@ -32,6 +32,6 @@ variables:
 
 contexts:
   builtin-class:
-    - match: '{{builtin_classes}}\b'
+    - match: '{{builtin_classes}}{{identifier_break}}'
       scope: support.class.builtin.ahk
       pop: 1

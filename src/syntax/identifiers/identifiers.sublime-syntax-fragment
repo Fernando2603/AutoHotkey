@@ -17,35 +17,82 @@ variables:
   identifier_part: (?:[_a-zA-Z0-9\P{ASCII}])
   identifier_break: (?!{{identifier_part}})
   identifier_name: (?:{{identifier_start}}{{identifier_part}}*{{identifier_break}})
+  path_dot: '(?<={{space}}*)\.(?={{member_name}}|%)'
 
 contexts:
   identifiers:
-    - match: (?={{member_name}}\??\s*\.)
-      push: identifier-path
-    - include: identifier
+    - match: (?={{identifier_name}})
+      branch_point: identifier-without-path
+      branch:
+        - identifier
+        - identifier-path
 
   identifier:
-    - match: (?={{identifier_name}}(?!{{builtin_variables}})\()
-      push: [function-call-argument-list, identifier-name]
+    - match: (?={{identifier_name}}\()
+      push:
+        - maybe-identifier-path
+        - function-call-argument-list
+        - identifier-name
 
     - match: (?={{identifier_name}})
-      push: [after-expression, identifier-name]
+      push:
+        - maybe-identifier-path
+        - after-expression
+        - identifier-name
+
+    - include: immediately-pop
+
+  maybe-identifier-path:
+    - include: line-comment
+    - match: (?={{path_dot}})
+      fail: identifier-without-path
+    - include: immediately-pop
 
   identifier-path:
     - meta_scope: meta.path.ahk
     - include: line-comment
-    - include: maybe-unset
+
+    - match: (?={{identifier_name}})
+      push:
+        - identifier-path-continuation
+        - after-expression
+        - identifier-path-name
+
+    - include: immediately-pop
+
+  identifier-path-content:
+    - include: line-comment
+
+    - match: (?={{identifier_name}})
+      set:
+        - identifier-path-continuation
+        - after-expression
+        - identifier-path-name
 
     - match: \.(?={{member_name}}|%)
       scope: punctuation.accessor.dot.ahk
-      push: member-access
-
-    - include: item-access
+      set:
+        - identifier-path-continuation
+        - member-access
 
     - match: (?={{member_name}}\()
-      push: [function-call-argument-list, identifier-path-name]
+      set:
+        - identifier-path-continuation
+        - function-call-argument-list
+        - identifier-path-name
 
-    - include: identifier-path-name
+    - include: immediately-pop
+
+  identifier-path-continuation:
+    - include: line-comment
+
+    - match: \s*$
+      set: identifier-path-continuation
+
+    - match: (?={{path_dot}})
+      scope: punctuation.accessor.dot.ahk
+      set: identifier-path-content
+
     - include: immediately-pop
 
   identifier-name:
@@ -66,24 +113,24 @@ contexts:
     - include: immediately-pop
 
   class-variable:
-    - match: (?i:this)\b
+    - match: (?i:this){{identifier_break}}
       scope: variable.language.this.ahk
       pop: 1
 
-    - match: (?i:super)\b
+    - match: (?i:super){{identifier_break}}
       scope: variable.language.super.ahk
       pop: 1
 
   access-modifier:
-    - match: (?i:static)\b
+    - match: (?i:static){{identifier_break}}
       scope: storage.modifier.access.static.ahk
       pop: 1
 
-    - match: (?i:global)\b
+    - match: (?i:global){{identifier_break}}
       scope: storage.modifier.access.global.ahk
       pop: 1
 
-    - match: (?i:local)\b
+    - match: (?i:local){{identifier_break}}
       scope: storage.modifier.access.local.ahk
       pop: 1
 
@@ -99,6 +146,6 @@ contexts:
   # maybe var? implementation also support AutoHotkey v2.1-alpha
   # where variable?[] or a?.b?.c is possible
   maybe-unset:
-    - match: (?<!\.)\?
+    - match: \?
       scope: storage.modifier.optional.ahk
-      set: after-expression
+      pop: 1

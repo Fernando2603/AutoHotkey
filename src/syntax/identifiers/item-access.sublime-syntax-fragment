@@ -4,10 +4,12 @@ contexts:
   item-access:
     - match: \[
       scope: punctuation.section.brackets.begin.ahk
-      push: [after-expression, item-access-body]
+      set:
+        - after-expression
+        - item-access-body
 
   item-access-body:
-    - meta_scope: meta.item-access.ahk
+    - meta_scope: meta.brackets.ahk
     - match: \]
       scope: punctuation.section.brackets.end.ahk
       pop: 1
