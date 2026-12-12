@@ -7,3 +7,4 @@ the purpose of this repository is:
 - experimenting with split sublime-syntax into multiple files (fragment)
 - testing `ty` v1.0.0 release
 - testing lsp-yaml `!Tag`
+- learning to do commit message properly/more informational

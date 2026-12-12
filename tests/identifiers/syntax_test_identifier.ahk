@@ -6,8 +6,14 @@ a := 1
  this
 ;^^^^ source.ahk > variable.language.this.ahk
 
+ this.property
+;^^^^ source.ahk > meta.path.ahk > variable.language.this.ahk
+
  super
 ;^^^^^ source.ahk > variable.language.super.ahk
+
+ super.property
+;^^^^^ source.ahk > meta.path.ahk > variable.language.super.ahk
 
  static
 ;^^^^^ source.ahk > storage.modifier.access.static.ahk
@@ -18,22 +24,43 @@ a := 1
  local
 ;^^^^^ source.ahk > storage.modifier.access.local.ahk
 
-a.b.1
+a.b.1?.?2
 ; <- source.ahk > meta.path.ahk > variable.other.readwrite.ahk
 ;^ source.ahk > meta.path.ahk > punctuation.accessor.dot.ahk
 ; ^ source.ahk > meta.path.ahk > variable.other.readwrite.ahk
 ;  ^ source.ahk > meta.path.ahk > punctuation.accessor.dot.ahk
 ;   ^ source.ahk > meta.path.ahk > variable.other.readwrite.ahk
+;    ^ source.ahk > meta.path.ahk > storage.modifier.optional.ahk
+;      ^ source.ahk - storage.modifier.optional.ahk
 
-a()
+a()?
 ; <- source.ahk > meta.function-call.identifier.ahk > variable.function.ahk
 ;^^ source.ahk > meta.function-call.arguments.ahk > punctuation.section.arguments
+;  ^ source.ahk > storage.modifier.optional.ahk
 
+a[]?
+; <- source.ahk > variable.other.readwrite.ahk
+;^ source.ahk > meta.item-access.ahk > punctuation.section.brackets.begin.ahk
+; ^ source.ahk > meta.item-access.ahk > punctuation.section.brackets.end.ahk
+;  ^ source.ahk > storage.modifier.optional.ahk
 
-a.%b%.c
+a?()
+; <- source,ahk > variable.other.readwrite.ahk
+;^ source.ahk > storage.modifier.optional.ahk
+; ^^ source.ahk - meta.function-call
+
+a?[]?
+; <- source.ahk > variable.other.readwrite.ahk
+;^ source.ahk > storage.modifier.optional.ahk
+; ^ source.ahk > meta.item-access.ahk > punctuation.section.brackets.begin.ahk
+;  ^ source.ahk > meta.item-access.ahk > punctuation.section.brackets.end.ahk
+;   ^ source.ahk > storage.modifier.optional.ahk
+
+a.%b%?.c
 ; ^ source.ahk > meta.path.ahk > meta.interpolation.ahk > punctuation.section.interpolation.begin.ahk
 ;  ^ source.ahk meta.path.ahk meta.interpolation.ahk variable.other.readwrite.ahk
 ;   ^ source.ahk > meta.path.ahk > meta.interpolation.ahk > punctuation.section.interpolation.end.ahk
+;    ^ source.ahk > meta.path.ahk > storage.modifier.optional.ahk
 
 a.b[x].c
 ;  ^ source.ahk > meta.path.ahk > meta.item-access.ahk > punctuation.section.brackets.begin.ahk

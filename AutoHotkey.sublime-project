@@ -11,6 +11,7 @@
 		"trim_trailing_white_space_on_save": "all",
 		"LSP": {
 			"LSP-yaml": {
+				"enabled": true,
 				"settings": {
 					"yaml.format.singleQuote": true,
 					"yaml.customTags": [
@@ -34,10 +35,6 @@
 						],
 					},
 				},
-			},
-			"LSP-basedpyright":
-			{
-				"enabled": false,
 			},
 			"LSP-ty":
 			{

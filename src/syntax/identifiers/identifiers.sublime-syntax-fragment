@@ -20,16 +20,21 @@ variables:
 
 contexts:
   identifiers:
-    - match: (?={{member_name}}\s*\.)
+    - match: (?={{member_name}}\??\s*\.)
       push: identifier-path
+    - include: identifier
+
+  identifier:
     - match: (?={{identifier_name}}(?!{{builtin_variables}})\()
       push: [function-call-argument-list, identifier-name]
+
     - match: (?={{identifier_name}})
-      push: identifier-name
+      push: [after-expression, identifier-name]
 
   identifier-path:
     - meta_scope: meta.path.ahk
     - include: line-comment
+    - include: maybe-unset
 
     - match: \.(?={{member_name}}|%)
       scope: punctuation.accessor.dot.ahk
@@ -37,7 +42,7 @@ contexts:
 
     - include: item-access
 
-    - match: (?={{identifier_name}}\()
+    - match: (?={{member_name}}\()
       push: [function-call-argument-list, identifier-path-name]
 
     - include: identifier-path-name
@@ -55,8 +60,9 @@ contexts:
     - include: immediately-pop
 
   identifier-path-name:
+    - include: class-variable
     - include: illegal-name
-    - include: generic-name
+    - include: member-name
     - include: immediately-pop
 
   class-variable:
@@ -89,3 +95,10 @@ contexts:
     - match: '{{identifier_name}}'
       scope: variable.other.readwrite.ahk
       pop: 1
+
+  # maybe var? implementation also support AutoHotkey v2.1-alpha
+  # where variable?[] or a?.b?.c is possible
+  maybe-unset:
+    - match: (?<!\.)\?
+      scope: storage.modifier.optional.ahk
+      set: after-expression

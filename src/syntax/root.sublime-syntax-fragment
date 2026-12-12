@@ -40,8 +40,9 @@ contexts:
     - include: identifiers
 
   after-expression:
-    - match: (?=\()
+    - match: (?<!\?)(?=\()
       scope: meta.function-call.ahk
       set: function-call-argument-list
     - include: item-access
+    - include: maybe-unset
     - include: immediately-pop
