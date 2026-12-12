@@ -1,7 +1,7 @@
 %YAML 1.2
 ---
 variables:
-  member_name: (?:{{identifier_part}}*{{identifier_break}})
+  member_name: (?:{{identifier_part}}+{{identifier_break}})
 
 contexts:
   member-access:

@@ -109,6 +109,10 @@
       "description": "builtin-exception.sublime-syntax-fragment"
     },
     {
+      "const": "operators",
+      "description": "operators.sublime-syntax-fragment"
+    },
+    {
       "const": "string-continuation-end",
       "description": "strings.sublime-syntax-fragment"
     },

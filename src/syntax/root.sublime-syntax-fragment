@@ -14,6 +14,7 @@ include:
   - ./primitives/primitives.sublime-syntax-fragment
   - ./identifiers/identifiers.sublime-syntax-fragment
   - ./function/function.sublime-syntax-fragment
+  - ./operators.sublime-syntax-fragment
 
 contexts:
   main:
@@ -26,18 +27,21 @@ contexts:
   expression-as-a-statement:
     - include: comments
     - include: expression-common
+    - include: identifiers
 
   expression-in-a-group:
     - include: comments
     - include: expression-common
+    - include: identifiers
 
   expression-in-a-sequence:
     - include: comments
     - include: expression-common
+    - include: identifiers
 
   expression-common:
     - include: primitives
-    - include: identifiers
+    - include: operators
 
   after-expression:
     - match: (?<!\?)(?=\()

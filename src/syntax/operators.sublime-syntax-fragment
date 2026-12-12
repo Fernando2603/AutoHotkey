@@ -1,0 +1,24 @@
+%YAML 1.2
+---
+contexts:
+  operators:
+    - match: '!==|[=!~<>]='
+      scope: keyword.operator.comparison.ahk
+
+    - match: (?:[-+/*^&|\.:]|>>>|<<|>>|//)=
+      scope: keyword.operator.assignment.ahk
+
+    - match: \+\+|--|//|\*\*|[-+/*]
+      scope: keyword.operator.arithmetic.ahk
+
+    - match: \?\?|&&|\|\||!|\b(?i:IS|OR|AND|NOT)\b
+      scope: keyword.operator.logical.ahk
+
+    - match: '>>>|>>|<<|[&|^~]'
+      scope: keyword.operator.bitwise.ahk
+
+    - match: '[<>=]'
+      scope: keyword.operator.comparison.ahk
+
+    - match: (?<={{space}})\.(?={{space}}|$)
+      scope: keyword.operator.concatenation.ahk
