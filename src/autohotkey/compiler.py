@@ -341,7 +341,7 @@ class SyntaxCompiler:
     """LSP-YAML auto-completion on push, set or include."""
     context_list = [
       {"const": ctx, "description": self._context_sources[ctx].name}
-      for ctx in set(self._contexts) - set(self._builtin_contexts)
+      for ctx in sorted(set(self._contexts) - set(self._builtin_contexts))
     ]
 
     CONTEXT_PATH.write_text(json.dumps({"oneOf": context_list}, indent=2), encoding="utf-8")

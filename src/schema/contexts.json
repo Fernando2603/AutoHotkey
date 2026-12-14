@@ -1,51 +1,59 @@
 {
   "oneOf": [
     {
-      "const": "maybe-identifier-path",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "line-comment",
-      "description": "comments.sublime-syntax-fragment"
-    },
-    {
-      "const": "path-continuation-end",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "single-quoted-string-continuation",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "builtin-variable",
-      "description": "builtin-variable.sublime-syntax-fragment"
-    },
-    {
-      "const": "expression-common",
-      "description": "root.sublime-syntax-fragment"
-    },
-    {
-      "const": "class-variable",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
       "const": "access-modifier",
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
-      "const": "integer",
-      "description": "numbers.sublime-syntax-fragment"
+      "const": "after-expression",
+      "description": "identifiers.sublime-syntax-fragment"
     },
     {
       "const": "arguments",
       "description": "function-call.sublime-syntax-fragment"
     },
     {
-      "const": "generic-name",
+      "const": "block",
+      "description": "block.sublime-syntax-fragment"
+    },
+    {
+      "const": "block-comment",
+      "description": "comments.sublime-syntax-fragment"
+    },
+    {
+      "const": "block-comment-body",
+      "description": "comments.sublime-syntax-fragment"
+    },
+    {
+      "const": "booleans",
+      "description": "booleans.sublime-syntax-fragment"
+    },
+    {
+      "const": "builtin-class",
+      "description": "builtin-class.sublime-syntax-fragment"
+    },
+    {
+      "const": "builtin-exception",
+      "description": "builtin-exception.sublime-syntax-fragment"
+    },
+    {
+      "const": "builtin-function",
+      "description": "builtin-function.sublime-syntax-fragment"
+    },
+    {
+      "const": "builtin-variable",
+      "description": "builtin-variable.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-variable",
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
-      "const": "string-continuation-or-pop-common",
+      "const": "comments",
+      "description": "comments.sublime-syntax-fragment"
+    },
+    {
+      "const": "double-quoted-string",
       "description": "strings.sublime-syntax-fragment"
     },
     {
@@ -53,99 +61,11 @@
       "description": "strings.sublime-syntax-fragment"
     },
     {
-      "const": "identifier-name",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "function-call-argument-list",
-      "description": "function-call.sublime-syntax-fragment"
-    },
-    {
-      "const": "dynamic-deref",
-      "description": "member-access.sublime-syntax-fragment"
-    },
-    {
-      "const": "builtin-function",
-      "description": "builtin-function.sublime-syntax-fragment"
-    },
-    {
-      "const": "member-access",
-      "description": "member-access.sublime-syntax-fragment"
-    },
-    {
-      "const": "maybe-unset",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "single-quoted-string-continuation-body",
+      "const": "double-quoted-string-continuation",
       "description": "strings.sublime-syntax-fragment"
     },
     {
-      "const": "numbers",
-      "description": "numbers.sublime-syntax-fragment"
-    },
-    {
-      "const": "single-quoted-string-continuation-or-pop",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "item-access",
-      "description": "item-access.sublime-syntax-fragment"
-    },
-    {
-      "const": "string-continuation-end",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "hexadecimal",
-      "description": "numbers.sublime-syntax-fragment"
-    },
-    {
-      "const": "meta-double-quoted-string",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "string-character-escape",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "builtin-exception",
-      "description": "builtin-exception.sublime-syntax-fragment"
-    },
-    {
-      "const": "single-quoted-string",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "illegal-name",
-      "description": "illegal-name.sublime-syntax-fragment"
-    },
-    {
-      "const": "identifier-path",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "strings",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "comments",
-      "description": "comments.sublime-syntax-fragment"
-    },
-    {
-      "const": "after-expression",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "statements",
-      "description": "root.sublime-syntax-fragment"
-    },
-    {
-      "const": "meta-single-quoted-string",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "double-quoted-string",
+      "const": "double-quoted-string-continuation-body",
       "description": "strings.sublime-syntax-fragment"
     },
     {
@@ -153,128 +73,208 @@
       "description": "strings.sublime-syntax-fragment"
     },
     {
-      "const": "identifier-path-continuation",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "block-comment",
-      "description": "comments.sublime-syntax-fragment"
-    },
-    {
-      "const": "block",
-      "description": "block.sublime-syntax-fragment"
-    },
-    {
-      "const": "quoted-string-common",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "main",
-      "description": "root.sublime-syntax-fragment"
-    },
-    {
-      "const": "primitives",
-      "description": "primitives.sublime-syntax-fragment"
-    },
-    {
-      "const": "unset",
-      "description": "unset.sublime-syntax-fragment"
-    },
-    {
-      "const": "single-quoted-string-content",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "identifier-path-content",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "expression-in-a-group",
-      "description": "root.sublime-syntax-fragment"
-    },
-    {
-      "const": "expression-as-a-statement",
-      "description": "root.sublime-syntax-fragment"
-    },
-    {
-      "const": "member-name",
+      "const": "dynamic-deref",
       "description": "member-access.sublime-syntax-fragment"
-    },
-    {
-      "const": "illegal-assignment",
-      "description": "primitives.sublime-syntax-fragment"
-    },
-    {
-      "const": "double-quoted-string-continuation",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "identifier-path-name",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "float",
-      "description": "numbers.sublime-syntax-fragment"
-    },
-    {
-      "const": "function-call-argument-list-body",
-      "description": "function-call.sublime-syntax-fragment"
-    },
-    {
-      "const": "builtin-class",
-      "description": "builtin-class.sublime-syntax-fragment"
-    },
-    {
-      "const": "expression-in-a-sequence",
-      "description": "root.sublime-syntax-fragment"
-    },
-    {
-      "const": "identifier",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "string-continuation-end-unclosed",
-      "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "maybe-identifier-path-next-line",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "item-access-body",
-      "description": "item-access.sublime-syntax-fragment"
-    },
-    {
-      "const": "path-continuation-lookahead",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "block-comment-body",
-      "description": "comments.sublime-syntax-fragment"
-    },
-    {
-      "const": "operators",
-      "description": "operators.sublime-syntax-fragment"
-    },
-    {
-      "const": "booleans",
-      "description": "booleans.sublime-syntax-fragment"
-    },
-    {
-      "const": "string-continuation-options",
-      "description": "strings.sublime-syntax-fragment"
     },
     {
       "const": "expect-line-comment-on-string",
       "description": "strings.sublime-syntax-fragment"
     },
     {
+      "const": "expression-as-a-statement",
+      "description": "root.sublime-syntax-fragment"
+    },
+    {
+      "const": "expression-common",
+      "description": "root.sublime-syntax-fragment"
+    },
+    {
+      "const": "expression-in-a-group",
+      "description": "root.sublime-syntax-fragment"
+    },
+    {
+      "const": "expression-in-a-sequence",
+      "description": "root.sublime-syntax-fragment"
+    },
+    {
+      "const": "float",
+      "description": "numbers.sublime-syntax-fragment"
+    },
+    {
+      "const": "function-call-argument-list",
+      "description": "function-call.sublime-syntax-fragment"
+    },
+    {
+      "const": "function-call-argument-list-body",
+      "description": "function-call.sublime-syntax-fragment"
+    },
+    {
+      "const": "generic-name",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "hexadecimal",
+      "description": "numbers.sublime-syntax-fragment"
+    },
+    {
+      "const": "identifier",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "identifier-name",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "identifier-path",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "identifier-path-content",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "identifier-path-continuation",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "identifier-path-name",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
       "const": "identifiers",
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
-      "const": "double-quoted-string-continuation-body",
+      "const": "illegal-assignment",
+      "description": "primitives.sublime-syntax-fragment"
+    },
+    {
+      "const": "illegal-name",
+      "description": "illegal-name.sublime-syntax-fragment"
+    },
+    {
+      "const": "integer",
+      "description": "numbers.sublime-syntax-fragment"
+    },
+    {
+      "const": "item-access",
+      "description": "item-access.sublime-syntax-fragment"
+    },
+    {
+      "const": "item-access-body",
+      "description": "item-access.sublime-syntax-fragment"
+    },
+    {
+      "const": "line-comment",
+      "description": "comments.sublime-syntax-fragment"
+    },
+    {
+      "const": "main",
+      "description": "root.sublime-syntax-fragment"
+    },
+    {
+      "const": "maybe-identifier-path",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "maybe-identifier-path-next-line",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "maybe-unset",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "member-access",
+      "description": "member-access.sublime-syntax-fragment"
+    },
+    {
+      "const": "member-name",
+      "description": "member-access.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-double-quoted-string",
       "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-single-quoted-string",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "numbers",
+      "description": "numbers.sublime-syntax-fragment"
+    },
+    {
+      "const": "operators",
+      "description": "operators.sublime-syntax-fragment"
+    },
+    {
+      "const": "path-continuation-end",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "path-continuation-lookahead",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "primitives",
+      "description": "primitives.sublime-syntax-fragment"
+    },
+    {
+      "const": "quoted-string-common",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "single-quoted-string",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "single-quoted-string-content",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "single-quoted-string-continuation",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "single-quoted-string-continuation-body",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "single-quoted-string-continuation-or-pop",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "statements",
+      "description": "root.sublime-syntax-fragment"
+    },
+    {
+      "const": "string-character-escape",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "string-continuation-end",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "string-continuation-end-unclosed",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "string-continuation-options",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "string-continuation-or-pop-common",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "strings",
+      "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "unset",
+      "description": "unset.sublime-syntax-fragment"
     }
   ]
 }
