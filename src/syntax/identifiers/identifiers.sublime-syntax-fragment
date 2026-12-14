@@ -29,13 +29,13 @@ contexts:
 
   identifier:
     - match: (?={{identifier_name}}\()
-      push:
+      set:
         - maybe-identifier-path
         - function-call-argument-list
         - identifier-name
 
     - match: (?={{identifier_name}})
-      push:
+      set:
         - maybe-identifier-path
         - after-expression
         - identifier-name
@@ -43,14 +43,25 @@ contexts:
     - include: immediately-pop
 
   maybe-identifier-path:
-    - include: line-comment
     - match: (?={{path_dot}})
       fail: identifier-without-path
+
+    - match: (?={{space}}*(?:;|$))
+      set: maybe-identifier-path-next-line
+
     - include: immediately-pop
+
+  maybe-identifier-path-next-line:
+    - include: line-comment
+
+    - match: (?={{path_dot}})
+      fail: identifier-without-path
+
+    - match: (?=\S)
+      pop: 1
 
   identifier-path:
     - meta_scope: meta.path.ahk
-    - include: line-comment
 
     - match: (?={{identifier_name}})
       push:
@@ -84,16 +95,37 @@ contexts:
     - include: immediately-pop
 
   identifier-path-continuation:
+    # - include: line-comment
+
+    # - match: \s*$
+    #   set: identifier-path-continuation
+
+    - match: (?={{path_dot}})
+      set: identifier-path-content
+
+    - match: (?={{space}}*(?:;|$))
+      branch_point: path-continuation
+      branch:
+        - path-continuation-lookahead
+        - path-continuation-end
+
+    - include: immediately-pop
+
+  path-continuation-lookahead:
     - include: line-comment
 
     - match: \s*$
-      set: identifier-path-continuation
+      set: path-continuation-lookahead
 
     - match: (?={{path_dot}})
-      scope: punctuation.accessor.dot.ahk
-      set: identifier-path-content
+      pop: 1
 
-    - include: immediately-pop
+    - match: (?=\S)
+      fail: path-continuation
+
+  path-continuation-end:
+    - match: ''
+      pop: 2
 
   identifier-name:
     - include: builtin-class
@@ -149,3 +181,17 @@ contexts:
     - match: \?
       scope: storage.modifier.optional.ahk
       pop: 1
+
+  after-expression:
+    - include: comments
+
+    - match: (?<!\?)(?=\()
+      set: function-call-argument-list
+
+    - match: (?<!\?)(?=\[)
+      set: item-access
+
+    - match: (?<=[^\s.])(?=\?(?=\s*(?:[,)\]}:.;]|$)))
+      set: maybe-unset
+
+    - include: immediately-pop

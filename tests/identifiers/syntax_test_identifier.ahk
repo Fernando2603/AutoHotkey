@@ -8,15 +8,18 @@ a := 1
 
  this.property
 ;^^^^ source.ahk > meta.path.ahk > variable.language.this.ahk
+; comment without path
+; <- source.ahk - meta.path.ahk
 
  super
 ;^^^^^ source.ahk > variable.language.super.ahk
 
- super.property
+ super.property ; comment
 ;^^^^^ source.ahk > meta.path.ahk > variable.language.super.ahk
-.p2
+.p2 ; comment
 ; <- source.ahk > meta.path.ahk > punctuation.accessor.dot.ahk
 ;^^ source.ahk > meta.path.ahk > variable.other.readwrite.ahk
+;   ^^^^^^^^^ source.ahk - meta.path.ahk
 
  static
 ;^^^^^ source.ahk > storage.modifier.access.static.ahk
@@ -133,7 +136,7 @@ a.A_Tab()
 x?
 ; <- source.ahk > meta.path.ahk > variable.other.readwrite.ahk
 ;^ source.ahk > meta.path.ahk > storage.modifier.optional.ahk
-.1()?
+.1()? ; comment
 ; <- source.ahk > meta.path.ahk > punctuation.accessor.dot.ahk
 ;^ source.ahk > meta.path.ahk > meta.function-call.identifier.ahk > variable.function.ahk
 ; ^^ source.ahk > meta.path.ahk > meta.function-call.arguments.ahk > punctuation.section.arguments

@@ -42,17 +42,3 @@ contexts:
   expression-common:
     - include: primitives
     - include: operators
-
-  after-expression:
-    - include: comments
-
-    - match: (?<!\?)(?=\()
-      set: function-call-argument-list
-
-    - match: (?<!\?)(?=\[)
-      set: item-access
-
-    - match: (?<=[^\s.])(?=\?(?=\s*(?:[,)\]}:.]|$)))
-      set: maybe-unset
-
-    - include: immediately-pop
