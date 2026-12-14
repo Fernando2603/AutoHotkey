@@ -10,11 +10,12 @@ file_extensions:
 first_line_match: '(?i:^{{space}}*\#requires{{space}}*\bautohotkey\b)'
 
 include:
+  - ./block.sublime-syntax-fragment
   - ./comments.sublime-syntax-fragment
   - ./primitives/primitives.sublime-syntax-fragment
   - ./identifiers/identifiers.sublime-syntax-fragment
-  - ./function/function.sublime-syntax-fragment
   - ./operators.sublime-syntax-fragment
+  - ./function/function.sublime-syntax-fragment
 
 contexts:
   main:
@@ -40,5 +41,6 @@ contexts:
     - include: identifiers
 
   expression-common:
+    - include: block
     - include: primitives
     - include: operators

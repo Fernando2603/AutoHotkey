@@ -39,6 +39,13 @@ a.b.1?.?2
 ;    ^ source.ahk > meta.path.ahk > storage.modifier.optional.ahk
 ;      ^ source.ahk - storage.modifier.optional.ahk
 
+a .b .c
+; <- source.ahk > meta.path.ahk > variable.other.readwrite.ahk
+; ^ source.ahk > meta.path.ahk > punctuation.accessor.dot.ahk
+;  ^ source.ahk > meta.path.ahk > variable.other.readwrite.ahk
+;    ^ source.ahk > meta.path.ahk > punctuation.accessor.dot.ahk
+;     ^ source.ahk > meta.path.ahk > variable.other.readwrite.ahk
+
 a?a
 ;^ source.ahk - storage.modifier.optional.ahk
 

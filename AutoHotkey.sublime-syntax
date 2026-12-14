@@ -16,7 +16,7 @@ variables:
   identifier_part: (?:[_a-zA-Z0-9\P{ASCII}])
   identifier_break: (?!{{identifier_part}})
   identifier_name: (?:{{identifier_start}}{{identifier_part}}*{{identifier_break}})
-  path_dot: (?<={{space}}*)\.(?={{member_name}}|%)
+  path_dot_ahead: '{{space}}*(?=\.({{member_name}}|%))'
   builtin_classes: (?i:RegExMatchInfo|ClipboardAll|ComObjArray|ComValueRef|Enumerator|BoundFunc|ComObject|InputHook|Primitive|ComValue|Closure|Integer|MenuBar|Buffer|Number|Object|String|VarRef|Array|Class|Float|File|Func|Menu|Any|Gui|Map)
   builtin_exceptions: (?i:ZeroDivisionError|UnsetItemError|PropertyError|TimeoutError|MemberError|MemoryError|MethodError|TargetError|IndexError|UnsetError|ValueError|TypeError|OSError|Error)
   builtin_functions: (?i:SetDefaultMouseSpeed|SetStoreCapsLockMode|ControlChooseString|ControlHideDropDown|ControlShowDropDown|DetectHiddenWindows|EditGetSelectedText|ControlChooseIndex|DriveGetFileSystem|EditGetCurrentLine|FileCreateShortcut|ListViewGetContent|MonitorGetWorkArea|ProcessSetPriority|SetScrollLockState|WinGetControlsHwnd|WinMinimizeAllUndo|ControlDeleteItem|ControlGetChecked|ControlGetClassNN|ControlGetEnabled|ControlGetExStyle|ControlGetVisible|ControlSetChecked|ControlSetEnabled|ControlSetExStyle|DriveGetSpaceFree|EditGetCurrentCol|HotIfWinNotActive|MonitorGetPrimary|OnClipboardChange|SetTitleMatchMode|SoundGetInterface|SysGetIPAddresses|VarSetStrCapacity|WinActivateBottom|WinGetProcessName|WinGetProcessPath|WinGetTransparent|WinSetAlwaysOnTop|WinSetTransparent|ControlGetChoice|DetectHiddenText|DriveGetCapacity|DriveGetStatusCD|EditGetLineCount|FileRecycleEmpty|HotIfWinNotExist|InstallKeybdHook|InstallMouseHook|ObjFromPtrAddRef|ProcessGetParent|ProcessWaitClose|SetCapsLockState|StatusBarGetText|WinGetTransColor|WinSetTransColor|WinWaitNotActive|ControlFindItem|ControlGetFocus|ControlGetIndex|ControlGetItems|ControlGetStyle|ControlSendText|ControlSetStyle|FileGetShortcut|GuiCtrlFromHwnd|MonitorGetCount|ObjOwnPropCount|SetControlDelay|SetNumLockState|WinGetClientPos|CallbackCreate|ControlAddItem|ControlGetHwnd|ControlGetText|ControlSetText|DriveGetSerial|DriveGetStatus|FileGetVersion|HotIfWinActive|MenuFromHandle|MonitorGetName|MouseClickDrag|ObjGetCapacity|ObjSetCapacity|ProcessGetName|ProcessGetPath|SoundGetVolume|SoundSetVolume|WinGetControls|WinMinimizeAll|ComObjConnect|ComObjFromPtr|ControlGetPos|DriveGetLabel|DriveSetLabel|FileGetAttrib|FileSetAttrib|HotIfWinExist|ObjBindMethod|ObjHasOwnProp|PixelGetColor|SetMouseDelay|SetWorkingDir|StatusBarWait|WinGetExStyle|WinMoveBottom|WinSetEnabled|WinSetExStyle|WinWaitActive|CallbackFree|ComObjActive|ControlClick|ControlFocus|DriveGetList|DriveGetType|DriveRetract|FileEncoding|ObjPtrAddRef|ProcessClose|ProcessExist|RegCreateKey|RegDeleteKey|RegExReplace|SoundGetMute|SoundGetName|SoundSetMute|WinGetIDLast|WinGetMinMax|WinSetRegion|WinWaitClose|CaretGetPos|ComObjFlags|ComObjQuery|ComObjValue|ControlHide|ControlMove|ControlSend|ControlShow|DriveUnlock|EditGetLine|FileGetSize|FileGetTime|FileInstall|FileRecycle|FileSetTime|GetKeyState|GuiFromHwnd|ImageSearch|ListHotkeys|LoadPicture|MouseGetPos|ObjOwnProps|OutputDebug|PixelSearch|PostMessage|ProcessWait|SendMessage|SetKeyDelay|SetWinDelay|TraySetIcon|WinActivate|WinGetClass|WinGetCount|WinGetStyle|WinGetTitle|WinMaximize|WinMinimize|WinSetStyle|WinSetTitle|BlockInput|ComObjType|DriveEject|FileAppend|FileDelete|FileSelect|FormatTime|GetKeyName|IL_Destroy|KeyHistory|MenuSelect|MonitorGet|MouseClick|ObjFromPtr|ObjGetBase|ObjRelease|ObjSetBase|Persistent|RegExMatch|SetRegView|StrCompare|StrReplace|VerCompare|WinGetList|WinGetText|WinMoveTop|WinRestore|ComObjGet|CoordMode|DirCreate|DirDelete|DirSelect|DriveLock|EditPaste|FileExist|GetMethod|HasMethod|HotString|IL_Create|IniDelete|IsInteger|ListLines|MouseMove|ObjAddRef|OnMessage|RegDelete|SendEvent|SendInput|SendLevel|SoundBeep|SoundPlay|SplitPath|WinActive|WinGetPID|WinGetPos|WinRedraw|ClipWait|Critical|DateDiff|DirExist|FileCopy|FileMove|FileOpen|FileRead|GetKeySC|GetKeyVK|IniWrite|InputBox|IsNumber|IsObject|IsSetRef|IsXDigit|ListVars|RegWrite|SendMode|SendPlay|SendText|SetTimer|Shutdown|StrLower|StrSplit|StrTitle|StrUpper|WinClose|WinExist|WinGetID|ComCall|DateAdd|DirCopy|DirMove|DllCall|ExitApp|HasBase|HasProp|IniRead|IsAlnum|IsAlpha|IsDigit|IsFloat|IsLower|IsSpace|IsUpper|KeyWait|OnError|RegRead|RunWait|Suspend|ToolTip|TrayTip|WinHide|WinKill|WinMove|WinShow|WinWait|EnvGet|EnvSet|Format|Hotkey|IL_Add|IsTime|MsgBox|NumGet|NumPut|ObjPtr|OnExit|Random|Reload|StrGet|StrLen|StrPtr|StrPut|SubStr|SysGet|Thread|Click|Floor|HotIf|InStr|IsSet|LTrim|Pause|Round|RTrim|RunAs|Sleep|ACos|ASin|ATan|Ceil|Edit|Exit|Send|Sort|Sqrt|Trim|Type|Abs|Chr|Cos|Exp|Log|Max|Min|Mod|Ord|Run|Sin|Tan|Ln)
@@ -49,8 +49,19 @@ contexts:
     - include: identifiers
 
   expression-common:
+    - include: block
     - include: primitives
     - include: operators
+
+  block:
+    - match: \{
+      scope: punctuation.section.block.begin.ahk
+      push:
+        - meta_scope: meta.block.ahk
+        - match: \}
+          scope: punctuation.section.block.end.ahk
+          pop: 1
+        - include: statements
 
   comments:
     - include: line-comment
@@ -282,15 +293,15 @@ contexts:
     - include: immediately-pop
 
   maybe-identifier-path:
-    - match: (?={{path_dot}})
+    - match: (?={{path_dot_ahead}})
       fail: identifier-without-path
-    - match: (?={{space}}*(?:;|$))
+    - match: (?={{space}}*(;|$))
       set: maybe-identifier-path-next-line
     - include: immediately-pop
 
   maybe-identifier-path-next-line:
     - include: line-comment
-    - match: (?={{path_dot}})
+    - match: (?={{path_dot_ahead}})
       fail: identifier-without-path
     - match: (?=\S)
       pop: 1
@@ -305,8 +316,9 @@ contexts:
     - include: line-comment
     - match: (?={{identifier_name}})
       set: [identifier-path-continuation, after-expression, identifier-path-name]
-    - match: \.(?={{member_name}}|%)
-      scope: punctuation.accessor.dot.ahk
+    - match: '{{space}}*(\.)(?={{member_name}}|%)'
+      captures:
+        1: punctuation.accessor.dot.ahk
       set: [identifier-path-continuation, member-access]
     - match: (?={{member_name}}\()
       set:
@@ -316,7 +328,7 @@ contexts:
     - include: immediately-pop
 
   identifier-path-continuation:
-    - match: (?={{path_dot}})
+    - match: (?={{path_dot_ahead}})
       set: identifier-path-content
     - match: (?={{space}}*(?:;|$))
       branch_point: path-continuation
@@ -329,7 +341,7 @@ contexts:
     - include: line-comment
     - match: \s*$
       set: path-continuation-lookahead
-    - match: (?={{path_dot}})
+    - match: (?={{path_dot_ahead}})
       pop: 1
     - match: (?=\S)
       fail: path-continuation
@@ -463,6 +475,22 @@ contexts:
       pop: 1
     - include: expression-in-a-sequence
 
+  operators:
+    - match: '!==|[=!~<>]='
+      scope: keyword.operator.comparison.ahk
+    - match: (?:[-+/*^&|\.:]|>>>|<<|>>|//)=
+      scope: keyword.operator.assignment.ahk
+    - match: \+\+|--|//|\*\*|[-+/*]
+      scope: keyword.operator.arithmetic.ahk
+    - match: \?\?|&&|\|\||!|\b(?i:IS|OR|AND|NOT)\b
+      scope: keyword.operator.logical.ahk
+    - match: '>>>|>>|<<|[&|^~]'
+      scope: keyword.operator.bitwise.ahk
+    - match: '[<>=]'
+      scope: keyword.operator.comparison.ahk
+    - match: (?<={{space}})\.(?={{space}}|$)
+      scope: keyword.operator.concatenation.ahk
+
   function-call-argument-list:
     - meta_content_scope: meta.function-call.identifier.ahk
     - match: \(
@@ -484,22 +512,6 @@ contexts:
     - match: '&(?={{identifier_name}})'
       scope: keyword.operator.reference.ahk
     - include: expression-in-a-group
-
-  operators:
-    - match: '!==|[=!~<>]='
-      scope: keyword.operator.comparison.ahk
-    - match: (?:[-+/*^&|\.:]|>>>|<<|>>|//)=
-      scope: keyword.operator.assignment.ahk
-    - match: \+\+|--|//|\*\*|[-+/*]
-      scope: keyword.operator.arithmetic.ahk
-    - match: \?\?|&&|\|\||!|\b(?i:IS|OR|AND|NOT)\b
-      scope: keyword.operator.logical.ahk
-    - match: '>>>|>>|<<|[&|^~]'
-      scope: keyword.operator.bitwise.ahk
-    - match: '[<>=]'
-      scope: keyword.operator.comparison.ahk
-    - match: (?<={{space}})\.(?={{space}}|$)
-      scope: keyword.operator.concatenation.ahk
 
   immediately-pop:
     - match: ''

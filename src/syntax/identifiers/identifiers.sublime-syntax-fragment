@@ -17,7 +17,7 @@ variables:
   identifier_part: (?:[_a-zA-Z0-9\P{ASCII}])
   identifier_break: (?!{{identifier_part}})
   identifier_name: (?:{{identifier_start}}{{identifier_part}}*{{identifier_break}})
-  path_dot: '(?<={{space}}*)\.(?={{member_name}}|%)'
+  path_dot_ahead: '{{space}}*(?=\.({{member_name}}|%))'
 
 contexts:
   identifiers:
@@ -43,10 +43,10 @@ contexts:
     - include: immediately-pop
 
   maybe-identifier-path:
-    - match: (?={{path_dot}})
+    - match: (?={{path_dot_ahead}})
       fail: identifier-without-path
 
-    - match: (?={{space}}*(?:;|$))
+    - match: (?={{space}}*(;|$))
       set: maybe-identifier-path-next-line
 
     - include: immediately-pop
@@ -54,7 +54,7 @@ contexts:
   maybe-identifier-path-next-line:
     - include: line-comment
 
-    - match: (?={{path_dot}})
+    - match: (?={{path_dot_ahead}})
       fail: identifier-without-path
 
     - match: (?=\S)
@@ -80,8 +80,9 @@ contexts:
         - after-expression
         - identifier-path-name
 
-    - match: \.(?={{member_name}}|%)
-      scope: punctuation.accessor.dot.ahk
+    - match: '{{space}}*(\.)(?={{member_name}}|%)'
+      captures:
+        1: punctuation.accessor.dot.ahk
       set:
         - identifier-path-continuation
         - member-access
@@ -95,12 +96,7 @@ contexts:
     - include: immediately-pop
 
   identifier-path-continuation:
-    # - include: line-comment
-
-    # - match: \s*$
-    #   set: identifier-path-continuation
-
-    - match: (?={{path_dot}})
+    - match: (?={{path_dot_ahead}})
       set: identifier-path-content
 
     - match: (?={{space}}*(?:;|$))
@@ -117,7 +113,7 @@ contexts:
     - match: \s*$
       set: path-continuation-lookahead
 
-    - match: (?={{path_dot}})
+    - match: (?={{path_dot_ahead}})
       pop: 1
 
     - match: (?=\S)
