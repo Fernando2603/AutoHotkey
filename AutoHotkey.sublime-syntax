@@ -79,12 +79,12 @@ contexts:
 
   block-comment:
     - match: (?=^{{space}}*/\*)
-      set: block-comment-body
+      push: block-comment-body
 
   block-comment-body:
     - match: /\*
       scope: punctuation.definition.comment.block.ahk
-      push:
+      set:
         - meta_include_prototype: false
         - meta_scope: comment.block.ahk
         - match: ^{{space}}*(\*/)|(\*/){{space}}*$
