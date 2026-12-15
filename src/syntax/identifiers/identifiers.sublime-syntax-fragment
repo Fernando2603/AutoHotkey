@@ -63,9 +63,6 @@ contexts:
     - match: (?=\S)
       fail: identifier-next-line
 
-    - match: \z
-      fail: identifier-next-line
-
   maybe-identifier-path-end:
     - match: ''
       pop: 2
@@ -127,9 +124,6 @@ contexts:
       pop: 1
 
     - match: (?=\S)
-      fail: path-continuation
-
-    - match: \z
       fail: path-continuation
 
   path-continuation-end:

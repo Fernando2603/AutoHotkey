@@ -314,8 +314,6 @@ contexts:
       fail: identifier-without-path
     - match: (?=\S)
       fail: identifier-next-line
-    - match: \z
-      fail: identifier-next-line
 
   maybe-identifier-path-end:
     - match: ''
@@ -359,8 +357,6 @@ contexts:
     - match: (?={{path_dot_ahead}})
       pop: 1
     - match: (?=\S)
-      fail: path-continuation
-    - match: \z
       fail: path-continuation
 
   path-continuation-end:
