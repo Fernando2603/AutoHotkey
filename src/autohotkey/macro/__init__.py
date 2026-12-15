@@ -3,7 +3,7 @@ from .meta import Meta
 from .re import Re
 from .word import Word
 
-macros = {
+macros = {  # ruff: ignore[non-empty-init-module]
   "directive": Directive,
   "meta": Meta,
   "re": Re,
