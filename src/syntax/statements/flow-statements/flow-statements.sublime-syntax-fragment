@@ -1,0 +1,55 @@
+%YAML 1.2
+---
+include:
+  - ./loop-label.sublime-syntax-fragment
+  - ./goto-statement.sublime-syntax-fragment
+
+contexts:
+  meta-statement-break: !meta meta.statement.break.ahk
+  meta-statement-continue: !meta meta.statement.continue.ahk
+  meta-statement-return: !meta meta.statement.return.ahk
+  meta-statement-throw: !meta meta.statement.throw.ahk
+
+  flow-statements:
+    - include: goto-statement
+
+    - match: (?i:Break)\b
+      scope: keyword.control.flow.break.ahk
+      push: [meta-statement-break, loop-label]
+
+    - match: (?i:Continue)\b
+      scope: keyword.control.flow.continue.ahk
+      push: [meta-statement-continue, loop-label]
+
+    - match: (?i:Return)\b
+      scope: keyword.control.flow.return.ahk
+      push: [meta-statement-return, flow-statement-body]
+
+    - match: (?i:Throw)\b
+      scope: keyword.control.flow.throw.ahk
+      push: [meta-statement-throw, flow-statement-body]
+
+  flow-statement-body:
+    - match: (?={{space}}*$)
+      pop: 1
+
+    - match: '{{space}}*(\()'
+      captures:
+        1: punctuation.section.group.begin.ahk
+      set:
+        - meta_scope: meta.group.ahk
+        - match: \)
+          scope: punctuation.section.group.end.ahk
+          pop: 1
+
+        - include: expression-in-a-statement
+
+    - match: '{{space}}+'
+      set:
+        - match: (?={{space}}*(?:;|$))
+          pop: 1
+
+        - include: expression-in-a-statement
+        - include: else-pop
+
+    - include: immediately-pop

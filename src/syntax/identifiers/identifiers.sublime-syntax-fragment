@@ -47,7 +47,10 @@ contexts:
       fail: identifier-without-path
 
     - match: (?={{space}}*(;|$))
-      set: maybe-identifier-path-next-line
+      branch_point: identifier-next-line
+      branch:
+        - maybe-identifier-path-next-line
+        - maybe-identifier-path-end
 
     - include: immediately-pop
 
@@ -58,7 +61,14 @@ contexts:
       fail: identifier-without-path
 
     - match: (?=\S)
-      pop: 1
+      fail: identifier-next-line
+
+    - match: \z
+      fail: identifier-next-line
+
+  maybe-identifier-path-end:
+    - match: ''
+      pop: 2
 
   identifier-path:
     - meta_scope: meta.path.ahk
@@ -117,6 +127,9 @@ contexts:
       pop: 1
 
     - match: (?=\S)
+      fail: path-continuation
+
+    - match: \z
       fail: path-continuation
 
   path-continuation-end:

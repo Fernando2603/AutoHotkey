@@ -5,6 +5,8 @@ test.ahk
 *.sublime-workspace
 *.local.sublime-project
 
+# Custom plugin for shortening file suffix name
+suffix_rename.py
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

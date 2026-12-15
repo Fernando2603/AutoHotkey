@@ -97,8 +97,20 @@
       "description": "root.sublime-syntax-fragment"
     },
     {
+      "const": "expression-in-a-statement",
+      "description": "root.sublime-syntax-fragment"
+    },
+    {
       "const": "float",
       "description": "numbers.sublime-syntax-fragment"
+    },
+    {
+      "const": "flow-statement-body",
+      "description": "flow-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "flow-statements",
+      "description": "flow-statements.sublime-syntax-fragment"
     },
     {
       "const": "function-call-argument-list",
@@ -111,6 +123,22 @@
     {
       "const": "generic-name",
       "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "goto-dynamic-label",
+      "description": "goto-statement.sublime-syntax-fragment"
+    },
+    {
+      "const": "goto-label-value",
+      "description": "goto-statement.sublime-syntax-fragment"
+    },
+    {
+      "const": "goto-statement",
+      "description": "goto-statement.sublime-syntax-fragment"
+    },
+    {
+      "const": "goto-statement-body",
+      "description": "goto-statement.sublime-syntax-fragment"
     },
     {
       "const": "hexadecimal",
@@ -169,11 +197,39 @@
       "description": "comments.sublime-syntax-fragment"
     },
     {
+      "const": "loop-label",
+      "description": "loop-label.sublime-syntax-fragment"
+    },
+    {
+      "const": "loop-label-group-end",
+      "description": "loop-label.sublime-syntax-fragment"
+    },
+    {
+      "const": "loop-label-group-value",
+      "description": "loop-label.sublime-syntax-fragment"
+    },
+    {
+      "const": "loop-label-integer",
+      "description": "loop-label.sublime-syntax-fragment"
+    },
+    {
+      "const": "loop-label-name",
+      "description": "loop-label.sublime-syntax-fragment"
+    },
+    {
+      "const": "loop-label-strings",
+      "description": "loop-label.sublime-syntax-fragment"
+    },
+    {
       "const": "main",
       "description": "root.sublime-syntax-fragment"
     },
     {
       "const": "maybe-identifier-path",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
+      "const": "maybe-identifier-path-end",
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
@@ -199,6 +255,26 @@
     {
       "const": "meta-single-quoted-string",
       "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-statement-break",
+      "description": "flow-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-statement-continue",
+      "description": "flow-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-statement-goto",
+      "description": "goto-statement.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-statement-return",
+      "description": "flow-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-statement-throw",
+      "description": "flow-statements.sublime-syntax-fragment"
     },
     {
       "const": "numbers",

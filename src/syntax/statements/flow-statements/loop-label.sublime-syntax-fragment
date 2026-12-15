@@ -1,0 +1,61 @@
+%YAML 1.2
+---
+contexts:
+  loop-label:
+    - match: (?={{space}}*$|{{space}};)
+      pop: 1
+
+    - match: '{{space}}+'
+      set:
+        - include: loop-label-integer
+        - include: loop-label-name
+
+        - match: \S*$
+          scope: invalid.illegal.label.ahk
+          pop: 1
+
+    # break ()
+    #      ^ compiler error
+    # on group it requires quote or integer
+    - match: \(
+      scope: punctuation.section.group.begin.ahk
+      set: [loop-label-group-end, loop-label-group-value]
+
+    - include: immediately-pop
+
+  loop-label-group-end:
+    - meta_scope: meta.group.ahk
+    - match: \)
+      scope: punctuation.section.group.end.ahk
+      pop: 1
+
+    - include: comments
+
+    # noisy but it's okay, this feature is not used often.
+    - match: '[^\)\s]*'
+      scope: invalid.illegal.label.ahk
+
+  loop-label-group-value:
+    - include: comments
+    - include: loop-label-integer
+    - include: loop-label-strings
+    - include: else-pop
+
+  loop-label-name:
+    - match: '{{identifier_part}}+{{identifier_break}}'
+      scope: entity.name.label.ahk
+      pop: 1
+
+  loop-label-integer:
+    - match: '{{digits}}+{{identifier_break}}'
+      scope: meta.number.integer.decimal.ahk constant.numeric.value.ahk
+      pop: 1
+
+  loop-label-strings:
+    - match: "'"
+      scope: punctuation.definition.string.begin.ahk
+      set: [meta-single-quoted-string, single-quoted-string-content]
+
+    - match: '"'
+      scope: punctuation.definition.string.begin.ahk
+      set: [meta-double-quoted-string, double-quoted-string-content]

@@ -16,6 +16,7 @@ include:
   - ./identifiers/identifiers.sublime-syntax-fragment
   - ./operators.sublime-syntax-fragment
   - ./function/function.sublime-syntax-fragment
+  - ./statements/statements.sublime-syntax-fragment
 
 contexts:
   main:
@@ -23,9 +24,15 @@ contexts:
       push: statements
 
   statements:
+    - include: flow-statements
     - include: expression-as-a-statement
 
   expression-as-a-statement:
+    - include: comments
+    - include: expression-common
+    - include: identifiers
+
+  expression-in-a-statement:
     - include: comments
     - include: expression-common
     - include: identifiers
