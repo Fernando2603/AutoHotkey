@@ -2,3 +2,13 @@
 ---
 include:
   - ./function-call.sublime-syntax-fragment
+  - ./function-declaration.sublime-syntax-fragment
+
+contexts:
+  expect-function-call-or-declaration:
+    - match: (?={{identifier_name}}\()
+      branch_point: function-call-or-declaration
+      branch:
+        - function-call
+        - function-declaration
+        - identifiers

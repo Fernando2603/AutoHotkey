@@ -32,6 +32,7 @@ contexts:
 
   statements:
     - include: flow-statements
+    - include: expect-function-call-or-declaration
     - include: expression-as-a-statement
 
   expression-as-a-statement:
@@ -504,6 +505,29 @@ contexts:
     - match: (?<={{space}})\.(?={{space}}|$)
       scope: keyword.operator.concatenation.ahk
 
+  expect-function-call-or-declaration:
+    - match: (?={{identifier_name}}\()
+      branch_point: function-call-or-declaration
+      branch:
+        - function-call
+        - function-declaration
+        - identifiers
+
+  function-call:
+    - match: '{{builtin_variables}}\('
+      fail: function-call-or-declaration
+    - match: (?={{identifier_name}})
+      set:
+        - check-function-declaration
+        - function-call-argument-list
+        - identifier-name
+
+  check-function-declaration:
+    - include: comments
+    - match: \{
+      fail: function-call-or-declaration
+    - include: else-pop
+
   function-call-argument-list:
     - meta_content_scope: meta.function-call.identifier.ahk
     - match: \(
@@ -515,16 +539,71 @@ contexts:
     - match: \)
       scope: punctuation.section.arguments.end.ahk
       set: after-expression
-    - include: arguments
+    - include: function-arguments
 
-  arguments:
+  function-arguments:
     - match: ','
       scope: punctuation.separator.arguments.ahk
     - match: \*
       scope: keyword.operator.variadic.ahk
-    - match: '&(?={{identifier_name}})'
+    - match: '&'
       scope: keyword.operator.reference.ahk
     - include: expression-in-a-group
+
+  meta-function:
+    - meta_include_prototype: false
+    - meta_scope: meta.function.ahk
+    - include: immediately-pop
+
+  function-declaration:
+    - match: (?:{{illegal_names}}|{{builtin_classes}}|{{builtin_exceptions}}|{{builtin_variables}})\(
+      fail: function-call-or-declaration
+    - match: '{{identifier_name}}'
+      scope: meta.function.ahk entity.name.function.ahk
+      set: function-parameter-list
+
+  function-parameter-list:
+    - match: \(
+      scope: punctuation.section.parameters.begin.ahk
+      set: function-parameter-list-body
+
+  function-parameter-list-body:
+    - meta_scope: meta.function.parameters.ahk
+    - match: \)
+      scope: punctuation.section.parameters.end.ahk
+      set:
+        - include: comments
+        - match: \{
+          scope: punctuation.section.block.begin.ahk
+          set: [meta-function, function-body]
+        - match: \S
+          fail: function-call-or-declaration
+    - include: comments
+    - match: ','
+      scope: punctuation.separator.parameters.ahk
+    - match: \*
+      scope: keyword.operator.variadic.ahk
+    - match: '&'
+      scope: keyword.operator.reference.ahk
+    - match: \?
+      scope: storage.modifier.optional.ahk
+    - match: '{{identifier_name}}'
+      scope: variable.parameter.ahk
+    - match: :=
+      scope: keyword.operator.assignment.ahk
+      push: function-parameter-assignment
+
+  function-parameter-assignment:
+    - match: (?=[,)])
+      pop: 1
+    - include: expression-in-a-group
+
+  function-body:
+    - meta_scope: meta.block.ahk
+    - match: \}
+      scope: punctuation.section.block.end.ahk
+      pop: 1
+    - include: statements
 
   meta-statement-break:
     - meta_include_prototype: false

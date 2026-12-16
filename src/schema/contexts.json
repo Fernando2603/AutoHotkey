@@ -9,10 +9,6 @@
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
-      "const": "arguments",
-      "description": "function-call.sublime-syntax-fragment"
-    },
-    {
       "const": "block",
       "description": "block.sublime-syntax-fragment"
     },
@@ -45,6 +41,10 @@
       "description": "builtin-variable.sublime-syntax-fragment"
     },
     {
+      "const": "check-function-declaration",
+      "description": "function-call.sublime-syntax-fragment"
+    },
+    {
       "const": "class-variable",
       "description": "identifiers.sublime-syntax-fragment"
     },
@@ -75,6 +75,10 @@
     {
       "const": "dynamic-deref",
       "description": "member-access.sublime-syntax-fragment"
+    },
+    {
+      "const": "expect-function-call-or-declaration",
+      "description": "function.sublime-syntax-fragment"
     },
     {
       "const": "expect-line-comment-on-string",
@@ -113,12 +117,40 @@
       "description": "flow-statements.sublime-syntax-fragment"
     },
     {
+      "const": "function-arguments",
+      "description": "function-call.sublime-syntax-fragment"
+    },
+    {
+      "const": "function-body",
+      "description": "function-declaration.sublime-syntax-fragment"
+    },
+    {
+      "const": "function-call",
+      "description": "function-call.sublime-syntax-fragment"
+    },
+    {
       "const": "function-call-argument-list",
       "description": "function-call.sublime-syntax-fragment"
     },
     {
       "const": "function-call-argument-list-body",
       "description": "function-call.sublime-syntax-fragment"
+    },
+    {
+      "const": "function-declaration",
+      "description": "function-declaration.sublime-syntax-fragment"
+    },
+    {
+      "const": "function-parameter-assignment",
+      "description": "function-declaration.sublime-syntax-fragment"
+    },
+    {
+      "const": "function-parameter-list",
+      "description": "function-declaration.sublime-syntax-fragment"
+    },
+    {
+      "const": "function-parameter-list-body",
+      "description": "function-declaration.sublime-syntax-fragment"
     },
     {
       "const": "generic-name",
@@ -251,6 +283,10 @@
     {
       "const": "meta-double-quoted-string",
       "description": "strings.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-function",
+      "description": "function-declaration.sublime-syntax-fragment"
     },
     {
       "const": "meta-single-quoted-string",

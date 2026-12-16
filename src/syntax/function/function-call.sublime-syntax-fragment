@@ -1,6 +1,24 @@
 %YAML 1.2
 ---
 contexts:
+  function-call:
+    - match: '{{builtin_variables}}\('
+      fail: function-call-or-declaration
+
+    - match: (?={{identifier_name}})
+      set:
+        - check-function-declaration
+        - function-call-argument-list
+        - identifier-name
+
+  check-function-declaration:
+    - include: comments
+
+    - match: \{
+      fail: function-call-or-declaration
+
+    - include: else-pop
+
   function-call-argument-list:
     - meta_content_scope: meta.function-call.identifier.ahk
     - match: \(
@@ -12,13 +30,13 @@ contexts:
     - match: \)
       scope: punctuation.section.arguments.end.ahk
       set: after-expression
-    - include: arguments
+    - include: function-arguments
 
-  arguments:
+  function-arguments:
     - match: ','
       scope: punctuation.separator.arguments.ahk
     - match: \*
       scope: keyword.operator.variadic.ahk
-    - match: '&(?={{identifier_name}})'
+    - match: '&'
       scope: keyword.operator.reference.ahk
     - include: expression-in-a-group

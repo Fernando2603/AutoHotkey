@@ -1,0 +1,68 @@
+%YAML 1.2
+---
+contexts:
+  meta-function: !meta meta.function.ahk
+
+  function-declaration:
+    - match: !re
+        - '(?:'
+        - '{{illegal_names}}|'
+        - '{{builtin_classes}}|'
+        - '{{builtin_exceptions}}|'
+        - '{{builtin_variables}}'
+        - ')'
+        - '\('
+      fail: function-call-or-declaration
+
+    - match: '{{identifier_name}}'
+      scope: meta.function.ahk entity.name.function.ahk
+      set: function-parameter-list
+
+  function-parameter-list:
+    - match: \(
+      scope: punctuation.section.parameters.begin.ahk
+      set: function-parameter-list-body
+
+  function-parameter-list-body:
+    - meta_scope: meta.function.parameters.ahk
+
+    - match: \)
+      scope: punctuation.section.parameters.end.ahk
+      set:
+        - include: comments
+
+        - match: \{
+          scope: punctuation.section.block.begin.ahk
+          set: [meta-function, function-body]
+
+        - match: \S
+          fail: function-call-or-declaration
+
+    - include: comments
+    - match: ','
+      scope: punctuation.separator.parameters.ahk
+    - match: \*
+      scope: keyword.operator.variadic.ahk
+    - match: '&'
+      scope: keyword.operator.reference.ahk
+    - match: \?
+      scope: storage.modifier.optional.ahk
+    - match: '{{identifier_name}}'
+      scope: variable.parameter.ahk
+    - match: :=
+      scope: keyword.operator.assignment.ahk
+      push: function-parameter-assignment
+
+  function-parameter-assignment:
+    - match: (?=[,)])
+      pop: 1
+
+    - include: expression-in-a-group
+
+  function-body:
+    - meta_scope: meta.block.ahk
+    - match: \}
+      scope: punctuation.section.block.end.ahk
+      pop: 1
+
+    - include: statements

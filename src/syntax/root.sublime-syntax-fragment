@@ -25,6 +25,7 @@ contexts:
 
   statements:
     - include: flow-statements
+    - include: expect-function-call-or-declaration
     - include: expression-as-a-statement
 
   expression-as-a-statement:
