@@ -511,7 +511,6 @@ contexts:
       branch:
         - function-call
         - function-declaration
-        - identifiers
 
   function-call:
     - match: '{{builtin_variables}}\('

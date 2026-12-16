@@ -11,4 +11,3 @@ contexts:
       branch:
         - function-call
         - function-declaration
-        - identifiers

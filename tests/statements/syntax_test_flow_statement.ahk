@@ -37,8 +37,8 @@ goto( ; comment
   ; comment
 ; ^^^^^^^^^ comment.line.ahk
   with_comment ; comment
-; ^^^^^^^^^^^^^^ source.ahk - invalid.illegal.label.ahk
-;                ^^^^^^^^^ comment.line.ahk
+; ^^^^^^^^^^^^ source.ahk - invalid.illegal.label.ahk
+;              ^^^^^^^^^ comment.line.ahk
   ; comment
 ; ^^^^^^^^^ comment.line.ahk
   /* block comment */
