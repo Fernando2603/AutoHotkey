@@ -1,0 +1,37 @@
+%YAML 1.2
+---
+contexts:
+  meta-block: !meta meta.block.ahk
+  meta-group: !meta meta.group.ahk
+
+  block:
+    - match: \{
+      scope: punctuation.section.block.begin.ahk
+      push: [meta-block, block-body]
+
+  block-body:
+    - match: \}
+      scope: punctuation.section.block.end.ahk
+      pop: 1
+
+    - include: statements
+
+  block-or-pop:
+    - include: block
+    - include: immediately-pop
+
+  group:
+    - match: \(
+      scope: punctuation.section.group.begin.ahk
+      push: [meta-group, group-body]
+
+  group-body:
+    - match: \)
+      scope: punctuation.section.group.end.ahk
+      pop: 1
+
+    - include: expression-in-a-group
+
+  group-or-pop:
+    - include: group
+    - include: immediately-pop

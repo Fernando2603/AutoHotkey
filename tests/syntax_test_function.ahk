@@ -24,6 +24,7 @@
 
  function_call(&arg1?, true, 1, "string", args*)
 ;^^^^^^^^^^^^^ source.ahk > meta.function-call.identifier.ahk > variable.function.ahk
+;             ^ source.ahk > meta.function-call.arguments.ahk > punctuation.section.arguments.begin.ahk
 ;              ^ source.ahk > meta.function-call.arguments.ahk > keyword.operator.reference.ahk
 ;               ^^^^ source.ahk > meta.function-call.arguments.ahk > variable.other.readwrite.ahk
 ;                   ^ source.ahk > meta.function-call.arguments.ahk > storage.modifier.optional.ahk

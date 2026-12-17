@@ -10,7 +10,11 @@
     },
     {
       "const": "block",
-      "description": "block.sublime-syntax-fragment"
+      "description": "punctuation.sublime-syntax-fragment"
+    },
+    {
+      "const": "block-body",
+      "description": "punctuation.sublime-syntax-fragment"
     },
     {
       "const": "block-comment",
@@ -19,6 +23,14 @@
     {
       "const": "block-comment-body",
       "description": "comments.sublime-syntax-fragment"
+    },
+    {
+      "const": "block-comment-content",
+      "description": "comments.sublime-syntax-fragment"
+    },
+    {
+      "const": "block-or-pop",
+      "description": "punctuation.sublime-syntax-fragment"
     },
     {
       "const": "booleans",
@@ -117,6 +129,10 @@
       "description": "flow-statements.sublime-syntax-fragment"
     },
     {
+      "const": "function-after-parameters",
+      "description": "function-declaration.sublime-syntax-fragment"
+    },
+    {
       "const": "function-arguments",
       "description": "function-call.sublime-syntax-fragment"
     },
@@ -171,6 +187,18 @@
     {
       "const": "goto-statement-body",
       "description": "goto-statement.sublime-syntax-fragment"
+    },
+    {
+      "const": "group",
+      "description": "punctuation.sublime-syntax-fragment"
+    },
+    {
+      "const": "group-body",
+      "description": "punctuation.sublime-syntax-fragment"
+    },
+    {
+      "const": "group-or-pop",
+      "description": "punctuation.sublime-syntax-fragment"
     },
     {
       "const": "hexadecimal",
@@ -229,6 +257,10 @@
       "description": "comments.sublime-syntax-fragment"
     },
     {
+      "const": "line-comment-body",
+      "description": "comments.sublime-syntax-fragment"
+    },
+    {
       "const": "loop-label",
       "description": "loop-label.sublime-syntax-fragment"
     },
@@ -281,12 +313,24 @@
       "description": "member-access.sublime-syntax-fragment"
     },
     {
+      "const": "meta-block",
+      "description": "punctuation.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-conditional",
+      "description": "conditional-statements.sublime-syntax-fragment"
+    },
+    {
       "const": "meta-double-quoted-string",
       "description": "strings.sublime-syntax-fragment"
     },
     {
       "const": "meta-function",
       "description": "function-declaration.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-group",
+      "description": "punctuation.sublime-syntax-fragment"
     },
     {
       "const": "meta-single-quoted-string",

@@ -33,16 +33,8 @@ contexts:
     - match: (?={{space}}*$)
       pop: 1
 
-    - match: '{{space}}*(\()'
-      captures:
-        1: punctuation.section.group.begin.ahk
-      set:
-        - meta_scope: meta.group.ahk
-        - match: \)
-          scope: punctuation.section.group.end.ahk
-          pop: 1
-
-        - include: expression-in-a-statement
+    - match: '{{space}}*(?=\()'
+      set: group-or-pop
 
     - match: '{{space}}+'
       set:

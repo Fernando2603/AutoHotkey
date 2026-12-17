@@ -57,18 +57,49 @@ contexts:
 
   expression-common:
     - include: block
+    - include: group
     - include: primitives
     - include: operators
+
+  meta-block:
+    - meta_include_prototype: false
+    - meta_scope: meta.block.ahk
+    - include: immediately-pop
+
+  meta-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.ahk
+    - include: immediately-pop
 
   block:
     - match: \{
       scope: punctuation.section.block.begin.ahk
-      push:
-        - meta_scope: meta.block.ahk
-        - match: \}
-          scope: punctuation.section.block.end.ahk
-          pop: 1
-        - include: statements
+      push: [meta-block, block-body]
+
+  block-body:
+    - match: \}
+      scope: punctuation.section.block.end.ahk
+      pop: 1
+    - include: statements
+
+  block-or-pop:
+    - include: block
+    - include: immediately-pop
+
+  group:
+    - match: \(
+      scope: punctuation.section.group.begin.ahk
+      push: [meta-group, group-body]
+
+  group-body:
+    - match: \)
+      scope: punctuation.section.group.end.ahk
+      pop: 1
+    - include: expression-in-a-group
+
+  group-or-pop:
+    - include: group
+    - include: immediately-pop
 
   comments:
     - include: line-comment
@@ -78,11 +109,13 @@ contexts:
     - match: (?<=^|{{space}})(\;)
       captures:
         1: punctuation.definition.comment.line.ahk
-      push:
-        - meta_include_prototype: false
-        - meta_scope: comment.line.ahk
-        - match: $\n?
-          pop: 1
+      push: line-comment-body
+
+  line-comment-body:
+    - meta_include_prototype: false
+    - meta_scope: comment.line.ahk
+    - match: $\n?
+      pop: 1
 
   block-comment:
     - match: (?=^{{space}}*/\*)
@@ -91,14 +124,16 @@ contexts:
   block-comment-body:
     - match: /\*
       scope: punctuation.definition.comment.block.ahk
-      set:
-        - meta_include_prototype: false
-        - meta_scope: comment.block.ahk
-        - match: ^{{space}}*(\*/)|(\*/){{space}}*$
-          captures:
-            1: punctuation.definition.comment.block.ahk
-            2: punctuation.definition.comment.block.ahk
-          pop: 1
+      set: block-comment-content
+
+  block-comment-content:
+    - meta_include_prototype: false
+    - meta_scope: comment.block.ahk
+    - match: ^{{space}}*(\*/)|(\*/){{space}}*$
+      captures:
+        1: punctuation.definition.comment.block.ahk
+        2: punctuation.definition.comment.block.ahk
+      pop: 1
 
   primitives:
     - include: booleans
@@ -570,13 +605,7 @@ contexts:
     - meta_scope: meta.function.parameters.ahk
     - match: \)
       scope: punctuation.section.parameters.end.ahk
-      set:
-        - include: comments
-        - match: \{
-          scope: punctuation.section.block.begin.ahk
-          set: [meta-function, function-body]
-        - match: \S
-          fail: function-call-or-declaration
+      set: function-after-parameters
     - include: comments
     - match: ','
       scope: punctuation.separator.parameters.ahk
@@ -596,6 +625,14 @@ contexts:
     - match: (?=[,)])
       pop: 1
     - include: expression-in-a-group
+
+  function-after-parameters:
+    - include: comments
+    - match: \{
+      scope: punctuation.section.block.begin.ahk
+      set: [meta-function, function-body]
+    - match: \S
+      fail: function-call-or-declaration
 
   function-body:
     - meta_scope: meta.block.ahk
@@ -642,15 +679,8 @@ contexts:
   flow-statement-body:
     - match: (?={{space}}*$)
       pop: 1
-    - match: '{{space}}*(\()'
-      captures:
-        1: punctuation.section.group.begin.ahk
-      set:
-        - meta_scope: meta.group.ahk
-        - match: \)
-          scope: punctuation.section.group.end.ahk
-          pop: 1
-        - include: expression-in-a-statement
+    - match: '{{space}}*(?=\()'
+      set: group-or-pop
     - match: '{{space}}+'
       set:
         - match: (?={{space}}*(?:;|$))

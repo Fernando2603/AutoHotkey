@@ -10,11 +10,13 @@ contexts:
     - match: (?<=^|{{space}})(\;)
       captures:
         1: punctuation.definition.comment.line.ahk
-      push:
-        - meta_include_prototype: false
-        - meta_scope: comment.line.ahk
-        - match: $\n?
-          pop: 1
+      push: line-comment-body
+
+  line-comment-body:
+    - meta_include_prototype: false
+    - meta_scope: comment.line.ahk
+    - match: $\n?
+      pop: 1
 
   # /* must appear at BOL (after optional whitespace);
   # */ can appear only at BOL (code may follow on the same line) or at EOL.
@@ -26,12 +28,13 @@ contexts:
   block-comment-body:
     - match: /\*
       scope: punctuation.definition.comment.block.ahk
-      set:
-        - meta_include_prototype: false
-        - meta_scope: comment.block.ahk
-        - match: ^{{space}}*(\*/)|(\*/){{space}}*$
-          captures:
-            1: punctuation.definition.comment.block.ahk
-            2: punctuation.definition.comment.block.ahk
-          pop: 1
+      set: block-comment-content
 
+  block-comment-content:
+    - meta_include_prototype: false
+    - meta_scope: comment.block.ahk
+    - match: ^{{space}}*(\*/)|(\*/){{space}}*$
+      captures:
+        1: punctuation.definition.comment.block.ahk
+        2: punctuation.definition.comment.block.ahk
+      pop: 1

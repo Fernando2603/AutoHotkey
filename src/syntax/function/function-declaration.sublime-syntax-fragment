@@ -4,14 +4,7 @@ contexts:
   meta-function: !meta meta.function.ahk
 
   function-declaration:
-    - match: !re
-        - '(?:'
-        - '{{illegal_names}}|'
-        - '{{builtin_classes}}|'
-        - '{{builtin_exceptions}}|'
-        - '{{builtin_variables}}'
-        - ')'
-        - '\('
+    - match: (?:{{illegal_names}}|{{builtin_classes}}|{{builtin_exceptions}}|{{builtin_variables}})\(
       fail: function-call-or-declaration
 
     - match: '{{identifier_name}}'
@@ -28,15 +21,7 @@ contexts:
 
     - match: \)
       scope: punctuation.section.parameters.end.ahk
-      set:
-        - include: comments
-
-        - match: \{
-          scope: punctuation.section.block.begin.ahk
-          set: [meta-function, function-body]
-
-        - match: \S
-          fail: function-call-or-declaration
+      set: function-after-parameters
 
     - include: comments
     - match: ','
@@ -58,6 +43,16 @@ contexts:
       pop: 1
 
     - include: expression-in-a-group
+
+  function-after-parameters:
+    - include: comments
+
+    - match: \{
+      scope: punctuation.section.block.begin.ahk
+      set: [meta-function, function-body]
+
+    - match: \S
+      fail: function-call-or-declaration
 
   function-body:
     - meta_scope: meta.block.ahk
