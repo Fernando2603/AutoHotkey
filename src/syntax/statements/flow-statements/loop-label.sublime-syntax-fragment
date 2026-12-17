@@ -32,7 +32,7 @@ contexts:
     - include: comments
 
     # noisy but it's okay, this feature is not used often.
-    - match: '[^\)\s]*'
+    - match: '[^)\s]*'
       scope: invalid.illegal.label.ahk
 
   loop-label-group-value:

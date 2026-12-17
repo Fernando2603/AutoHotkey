@@ -65,6 +65,10 @@
       "description": "comments.sublime-syntax-fragment"
     },
     {
+      "const": "conditional-statements",
+      "description": "conditional-statements.sublime-syntax-fragment"
+    },
+    {
       "const": "double-quoted-string",
       "description": "strings.sublime-syntax-fragment"
     },
@@ -87,6 +91,14 @@
     {
       "const": "dynamic-deref",
       "description": "member-access.sublime-syntax-fragment"
+    },
+    {
+      "const": "else-statement",
+      "description": "conditional-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "expect-conditional-block",
+      "description": "conditional-statements.sublime-syntax-fragment"
     },
     {
       "const": "expect-function-call-or-declaration",
@@ -233,6 +245,10 @@
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
+      "const": "if-statement",
+      "description": "conditional-statements.sublime-syntax-fragment"
+    },
+    {
       "const": "illegal-assignment",
       "description": "primitives.sublime-syntax-fragment"
     },
@@ -290,10 +306,6 @@
     },
     {
       "const": "maybe-identifier-path",
-      "description": "identifiers.sublime-syntax-fragment"
-    },
-    {
-      "const": "maybe-identifier-path-end",
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
@@ -363,10 +375,6 @@
     {
       "const": "operators",
       "description": "operators.sublime-syntax-fragment"
-    },
-    {
-      "const": "path-continuation-end",
-      "description": "identifiers.sublime-syntax-fragment"
     },
     {
       "const": "path-continuation-lookahead",

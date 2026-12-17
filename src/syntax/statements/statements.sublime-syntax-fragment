@@ -2,3 +2,4 @@
 ---
 include:
   - ./flow-statements/flow-statements.sublime-syntax-fragment
+  - ./conditional-statements.sublime-syntax-fragment

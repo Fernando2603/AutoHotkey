@@ -39,8 +39,7 @@ contexts:
         - include: eol-pop
     - match: ^(?!{{space}}*\()
       pop: 2
-    - match: (?=\S)
-      pop: 2
+    - include: else-pop-2
 
   string-continuation-options:
     - clear_scopes: 1
@@ -67,8 +66,7 @@ contexts:
       scope: punctuation.section.continuation.end.ahk invalid.illegal.unclosed-string.ahk
       set:
         - clear_scopes: 1
-        - match: ''
-          pop: 2
+        - include: immediately-pop-2
 
   expect-line-comment-on-string:
     - match: (?<=^|{{space}}+)(?=;)

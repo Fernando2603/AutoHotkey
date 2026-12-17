@@ -1,0 +1,45 @@
+%YAML 1.2
+---
+contexts:
+  meta-conditional: !meta meta.conditional.ahk
+
+  conditional-statements:
+    - match: (?i:If)\b
+      scope: keyword.control.conditional.if.ahk
+      push: [meta-conditional, if-statement]
+
+    - match: (?i:Else)\b
+      scope: keyword.control.conditional.else.ahk
+      push: [meta-conditional, else-statement]
+
+  if-statement:
+    - match: (?=\{)
+      set: block-or-pop
+
+    - match: ^(?!\{)
+      branch_point: conditional-block
+      branch:
+        - expect-conditional-block
+        - immediately-pop-2
+
+    - match: (?=\S)
+      push:
+        - include: expression-in-a-statement
+        - include: immediately-pop
+
+  else-statement:
+    - include: comments
+
+    - match: (?=\{)
+      set: block-or-pop
+
+    - include: else-pop
+
+  expect-conditional-block:
+    - include: comments
+
+    - match: (?=\{)
+      pop: 1
+
+    - match: \S
+      fail: conditional-block

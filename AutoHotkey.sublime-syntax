@@ -32,6 +32,7 @@ contexts:
 
   statements:
     - include: flow-statements
+    - include: conditional-statements
     - include: expect-function-call-or-declaration
     - include: expression-as-a-statement
 
@@ -203,8 +204,7 @@ contexts:
         - include: eol-pop
     - match: ^(?!{{space}}*\()
       pop: 2
-    - match: (?=\S)
-      pop: 2
+    - include: else-pop-2
 
   string-continuation-options:
     - clear_scopes: 1
@@ -229,8 +229,7 @@ contexts:
       scope: punctuation.section.continuation.end.ahk invalid.illegal.unclosed-string.ahk
       set:
         - clear_scopes: 1
-        - match: ''
-          pop: 2
+        - include: immediately-pop-2
 
   expect-line-comment-on-string:
     - match: (?<=^|{{space}}+)(?=;)
@@ -341,7 +340,7 @@ contexts:
       branch_point: identifier-next-line
       branch:
         - maybe-identifier-path-next-line
-        - maybe-identifier-path-end
+        - immediately-pop-2
     - include: immediately-pop
 
   maybe-identifier-path-next-line:
@@ -350,10 +349,6 @@ contexts:
       fail: identifier-without-path
     - match: (?=\S)
       fail: identifier-next-line
-
-  maybe-identifier-path-end:
-    - match: ''
-      pop: 2
 
   identifier-path:
     - meta_scope: meta.path.ahk
@@ -383,7 +378,7 @@ contexts:
       branch_point: path-continuation
       branch:
         - path-continuation-lookahead
-        - path-continuation-end
+        - immediately-pop-2
     - include: immediately-pop
 
   path-continuation-lookahead:
@@ -394,10 +389,6 @@ contexts:
       pop: 1
     - match: (?=\S)
       fail: path-continuation
-
-  path-continuation-end:
-    - match: ''
-      pop: 2
 
   identifier-name:
     - include: builtin-class
@@ -710,7 +701,7 @@ contexts:
       scope: punctuation.section.group.end.ahk
       pop: 1
     - include: comments
-    - match: '[^\)\s]*'
+    - match: '[^)\s]*'
       scope: invalid.illegal.label.ahk
 
   loop-label-group-value:
@@ -770,13 +761,62 @@ contexts:
       scope: variable.other.readwrite.ahk
       pop: 1
 
-  immediately-pop:
-    - match: ''
+  meta-conditional:
+    - meta_include_prototype: false
+    - meta_scope: meta.conditional.ahk
+    - include: immediately-pop
+
+  conditional-statements:
+    - match: (?i:If)\b
+      scope: keyword.control.conditional.if.ahk
+      push: [meta-conditional, if-statement]
+    - match: (?i:Else)\b
+      scope: keyword.control.conditional.else.ahk
+      push: [meta-conditional, else-statement]
+
+  if-statement:
+    - match: (?=\{)
+      set: block-or-pop
+    - match: ^(?!\{)
+      branch_point: conditional-block
+      branch:
+        - expect-conditional-block
+        - immediately-pop-2
+    - match: (?=\S)
+      push:
+        - include: expression-in-a-statement
+        - include: immediately-pop
+
+  else-statement:
+    - include: comments
+    - match: (?=\{)
+      set: block-or-pop
+    - include: else-pop
+
+  expect-conditional-block:
+    - include: comments
+    - match: (?=\{)
       pop: 1
+    - match: \S
+      fail: conditional-block
+
+  immediately-pop:
+    - meta_include_prototoype: false
+      match: ''
+      pop: 1
+
+  immediately-pop-2:
+    - meta_include_prototoype: false
+      match: ''
+      pop: 2
 
   else-pop:
     - match: (?=\S)
       pop: 1
+
+  else-pop-2:
+    - match: (?=\S)
+      pop: 2
 
   eol-pop:
     - match: $

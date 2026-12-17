@@ -50,7 +50,7 @@ contexts:
       branch_point: identifier-next-line
       branch:
         - maybe-identifier-path-next-line
-        - maybe-identifier-path-end
+        - immediately-pop-2
 
     - include: immediately-pop
 
@@ -62,10 +62,6 @@ contexts:
 
     - match: (?=\S)
       fail: identifier-next-line
-
-  maybe-identifier-path-end:
-    - match: ''
-      pop: 2
 
   identifier-path:
     - meta_scope: meta.path.ahk
@@ -110,7 +106,7 @@ contexts:
       branch_point: path-continuation
       branch:
         - path-continuation-lookahead
-        - path-continuation-end
+        - immediately-pop-2
 
     - include: immediately-pop
 
@@ -125,10 +121,6 @@ contexts:
 
     - match: (?=\S)
       fail: path-continuation
-
-  path-continuation-end:
-    - match: ''
-      pop: 2
 
   identifier-name:
     - include: builtin-class
