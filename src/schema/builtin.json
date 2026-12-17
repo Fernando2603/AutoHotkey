@@ -3,8 +3,11 @@
     "contexts": {
       "enum": [
         "immediately-pop",
+        "immediately-pop-2",
         "else-pop",
-        "eol-pop"
+        "else-pop-2",
+        "eol-pop",
+        "eol-pop-2"
       ]
     }
   },
@@ -14,8 +17,16 @@
   "contexts": {
     "immediately-pop": [
       {
+        "meta_include_prototoype": false,
         "match": "",
         "pop": 1
+      }
+    ],
+    "immediately-pop-2": [
+      {
+        "meta_include_prototoype": false,
+        "match": "",
+        "pop": 2
       }
     ],
     "else-pop": [
@@ -24,10 +35,22 @@
         "pop": 1
       }
     ],
+    "else-pop-2": [
+      {
+        "match": "(?=\\S)",
+        "pop": 2
+      }
+    ],
     "eol-pop": [
       {
         "match": "$",
         "pop": 1
+      }
+    ],
+    "eol-pop-2": [
+      {
+        "match": "$",
+        "pop": 2
       }
     ]
   }
