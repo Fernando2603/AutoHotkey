@@ -23,6 +23,13 @@ contexts:
       scope: punctuation.section.parameters.end.ahk
       set: function-after-parameters
 
+    - include: function-parameters
+
+    - match: :=
+      scope: keyword.operator.assignment.ahk
+      push: function-parameter-assignment
+
+  function-parameters:
     - include: comments
     - match: ','
       scope: punctuation.separator.parameters.ahk
@@ -34,9 +41,6 @@ contexts:
       scope: storage.modifier.optional.ahk
     - match: '{{identifier_name}}'
       scope: variable.parameter.ahk
-    - match: :=
-      scope: keyword.operator.assignment.ahk
-      push: function-parameter-assignment
 
   function-parameter-assignment:
     - match: (?=[,)])

@@ -1,0 +1,61 @@
+%YAML 1.2
+---
+include:
+  - ./class-property.sublime-syntax-fragment
+
+contexts:
+  meta-class: !meta meta.class.ahk
+
+  class-definitions:
+    - match: class\b
+      scope: keyword.declaration.class.ahk
+      push:
+        - meta-class
+        - class-body
+        - class-inheritance
+        - class-definition-name
+
+  class-definition-name:
+    - include: illegal-name
+
+    - match: '{{identifier_name}}'
+      scope: entity.name.class.ahk
+      pop: 1
+
+    - include: else-pop
+
+  class-inheritance:
+    - match: extends\b
+      scope: storage.modifier.extends.ahk
+      set: class-inheritance-name
+
+    - include: else-pop
+
+  class-inheritance-name:
+    - match: '{{identifier_name}}'
+      scope: entity.other.inherited-class.ahk
+      pop: 1
+    - include: eol-pop
+
+  class-body:
+    - include: comments
+
+    - match: \{
+      scope: punctuation.section.block.begin.ahk
+      set: class-content
+
+    - include: else-pop
+
+  class-content:
+    - meta_scope: meta.block.ahk
+
+    - match: \}
+      scope: punctuation.section.block.end.ahk
+      pop: 1
+
+    - include: comments
+    - include: class-definitions
+    - include: expect-class-property
+    - include: expect-function-call-or-declaration
+    - include: expression-common
+    - include: identifiers

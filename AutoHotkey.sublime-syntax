@@ -31,6 +31,7 @@ contexts:
       push: statements
 
   statements:
+    - include: class-definitions
     - include: flow-statements
     - include: conditional-statements
     - include: expect-function-call-or-declaration
@@ -38,6 +39,7 @@ contexts:
 
   expression-as-a-statement:
     - include: comments
+    - include: block
     - include: expression-common
     - include: identifiers
 
@@ -57,7 +59,6 @@ contexts:
     - include: identifiers
 
   expression-common:
-    - include: block
     - include: group
     - include: primitives
     - include: operators
@@ -531,6 +532,150 @@ contexts:
     - match: (?<={{space}})\.(?={{space}}|$)
       scope: keyword.operator.concatenation.ahk
 
+  meta-class:
+    - meta_include_prototype: false
+    - meta_scope: meta.class.ahk
+    - include: immediately-pop
+
+  class-definitions:
+    - match: class\b
+      scope: keyword.declaration.class.ahk
+      push: [meta-class, class-body, class-inheritance, class-definition-name]
+
+  class-definition-name:
+    - include: illegal-name
+    - match: '{{identifier_name}}'
+      scope: entity.name.class.ahk
+      pop: 1
+    - include: else-pop
+
+  class-inheritance:
+    - match: extends\b
+      scope: storage.modifier.extends.ahk
+      set: class-inheritance-name
+    - include: else-pop
+
+  class-inheritance-name:
+    - match: '{{identifier_name}}'
+      scope: entity.other.inherited-class.ahk
+      pop: 1
+    - include: eol-pop
+
+  class-body:
+    - include: comments
+    - match: \{
+      scope: punctuation.section.block.begin.ahk
+      set: class-content
+    - include: else-pop
+
+  class-content:
+    - meta_scope: meta.block.ahk
+    - match: \}
+      scope: punctuation.section.block.end.ahk
+      pop: 1
+    - include: comments
+    - include: class-definitions
+    - include: expect-class-property
+    - include: expect-function-call-or-declaration
+    - include: expression-common
+    - include: identifiers
+
+  meta-property:
+    - meta_include_prototype: false
+    - meta_scope: meta.property.ahk
+    - include: immediately-pop
+
+  expect-class-property:
+    - match: (?=^{{space}}*{{identifier_name}})
+      branch_point: class-property
+      branch:
+        - class-property-with-block
+        - class-property-with-arrow
+
+  class-property-with-block:
+    - match: ''
+      set: [meta-property, class-property-block, class-property-name]
+
+  class-property-with-arrow:
+    - match: ''
+      set: [meta-property, class-property-arrow, class-property-name]
+
+  class-property-name:
+    - match: (?={{identifier_name}}{{space}}*:=)
+      fail: class-property
+    - match: (?={{identifier_name}}\()
+      fail: class-property
+    - match: (?={{identifier_name}}{{space}}*{{identifier_name}})
+      fail: class-property
+    - match: '{{identifier_name}}'
+      scope: entity.name.property.ahk
+      set: class-property-parameter-list
+    - match: \S
+      fail: class-property
+
+  class-property-parameter-list:
+    - match: \[
+      scope: punctuation.section.parameters.begin.ahk
+      set: class-property-parameter-list-body
+    - match: (?=\S)
+      pop: 1
+
+  class-property-parameter-list-body:
+    - clear_scopes: 1
+    - meta_scope: meta.property.parameters.ahk
+    - match: \]
+      scope: punctuation.section.parameters.end.ahk
+      pop: 1
+    - include: function-parameters
+    - match: :=
+      scope: keyword.operator.assignment.ahk
+      push: class-property-parameter-assignment
+
+  class-property-parameter-assignment:
+    - match: (?=[,\]])
+      pop: 1
+    - include: expression-in-a-group
+
+  class-property-block:
+    - include: comments
+    - match: \{
+      scope: punctuation.section.block.begin.ahk
+      set: class-property-block-body
+    - match: \S
+      fail: class-property
+
+  class-property-block-body:
+    - meta_scope: meta.block.ahk
+    - match: \}
+      scope: punctuation.section.block.end.ahk
+      pop: 1
+    - include: comments
+    - match: (?i:get)
+      scope: storage.type.accessor.get.ahk
+      push: class-property-accessor
+    - match: (?i:set)
+      scope: storage.type.accessor.set.ahk
+      push: class-property-accessor
+
+  class-property-accessor:
+    - include: property-arrow
+    - match: (?=\{)
+      set: block-or-pop
+
+  class-property-arrow:
+    - include: property-arrow
+    - match: \S
+      fail: class-property
+
+  property-arrow:
+    - include: comments
+    - match: =>
+      scope: keyword.declaration.function.arrow.ahk
+      set:
+        - include: expression-in-a-statement
+        - include: else-pop
+        - include: eol-pop
+
   expect-function-call-or-declaration:
     - match: (?={{identifier_name}}\()
       branch_point: function-call-or-declaration
@@ -597,6 +742,12 @@ contexts:
     - match: \)
       scope: punctuation.section.parameters.end.ahk
       set: function-after-parameters
+    - include: function-parameters
+    - match: :=
+      scope: keyword.operator.assignment.ahk
+      push: function-parameter-assignment
+
+  function-parameters:
     - include: comments
     - match: ','
       scope: punctuation.separator.parameters.ahk
@@ -608,9 +759,6 @@ contexts:
       scope: storage.modifier.optional.ahk
     - match: '{{identifier_name}}'
       scope: variable.parameter.ahk
-    - match: :=
-      scope: keyword.operator.assignment.ahk
-      push: function-parameter-assignment
 
   function-parameter-assignment:
     - match: (?=[,)])

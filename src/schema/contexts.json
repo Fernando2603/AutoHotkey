@@ -57,6 +57,70 @@
       "description": "function-call.sublime-syntax-fragment"
     },
     {
+      "const": "class-body",
+      "description": "class.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-content",
+      "description": "class.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-definition-name",
+      "description": "class.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-definitions",
+      "description": "class.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-inheritance",
+      "description": "class.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-inheritance-name",
+      "description": "class.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-accessor",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-arrow",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-block",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-block-body",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-name",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-parameter-assignment",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-parameter-list",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-parameter-list-body",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-with-arrow",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
+      "const": "class-property-with-block",
+      "description": "class-property.sublime-syntax-fragment"
+    },
+    {
       "const": "class-variable",
       "description": "identifiers.sublime-syntax-fragment"
     },
@@ -95,6 +159,10 @@
     {
       "const": "else-statement",
       "description": "conditional-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "expect-class-property",
+      "description": "class-property.sublime-syntax-fragment"
     },
     {
       "const": "expect-conditional-block",
@@ -178,6 +246,10 @@
     },
     {
       "const": "function-parameter-list-body",
+      "description": "function-declaration.sublime-syntax-fragment"
+    },
+    {
+      "const": "function-parameters",
       "description": "function-declaration.sublime-syntax-fragment"
     },
     {
@@ -329,6 +401,10 @@
       "description": "punctuation.sublime-syntax-fragment"
     },
     {
+      "const": "meta-class",
+      "description": "class.sublime-syntax-fragment"
+    },
+    {
       "const": "meta-conditional",
       "description": "conditional-statements.sublime-syntax-fragment"
     },
@@ -343,6 +419,10 @@
     {
       "const": "meta-group",
       "description": "punctuation.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-property",
+      "description": "class-property.sublime-syntax-fragment"
     },
     {
       "const": "meta-single-quoted-string",
@@ -383,6 +463,10 @@
     {
       "const": "primitives",
       "description": "primitives.sublime-syntax-fragment"
+    },
+    {
+      "const": "property-arrow",
+      "description": "class-property.sublime-syntax-fragment"
     },
     {
       "const": "quoted-string-common",

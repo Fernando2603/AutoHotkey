@@ -1,0 +1,117 @@
+%YAML 1.2
+---
+contexts:
+  meta-property: !meta meta.property.ahk
+
+  expect-class-property:
+    - match: (?=^{{space}}*{{identifier_name}})
+      branch_point: class-property
+      branch:
+        - class-property-with-block
+        - class-property-with-arrow
+
+  class-property-with-block:
+    - match: ''
+      set:
+        - meta-property
+        - class-property-block
+        - class-property-name
+
+  class-property-with-arrow:
+    - match: ''
+      set:
+        - meta-property
+        - class-property-arrow
+        - class-property-name
+
+  class-property-name:
+    - match: (?={{identifier_name}}{{space}}*:=)
+      fail: class-property
+
+    - match: (?={{identifier_name}}\()
+      fail: class-property
+
+    - match: (?={{identifier_name}}{{space}}*{{identifier_name}})
+      fail: class-property
+
+    - match: '{{identifier_name}}'
+      scope: entity.name.property.ahk
+      set: class-property-parameter-list
+
+    - match: \S
+      fail: class-property
+
+  class-property-parameter-list:
+    - match: \[
+      scope: punctuation.section.parameters.begin.ahk
+      set: class-property-parameter-list-body
+
+    - match: (?=\S)
+      pop: 1
+
+  class-property-parameter-list-body:
+    - clear_scopes: 1
+    - meta_scope: meta.property.parameters.ahk
+    - match: \]
+      scope: punctuation.section.parameters.end.ahk
+      pop: 1
+
+    - include: function-parameters
+
+    - match: :=
+      scope: keyword.operator.assignment.ahk
+      push: class-property-parameter-assignment
+
+  class-property-parameter-assignment:
+    - match: (?=[,\]])
+      pop: 1
+
+    - include: expression-in-a-group
+
+  class-property-block:
+    - include: comments
+
+    - match: \{
+      scope: punctuation.section.block.begin.ahk
+      set: class-property-block-body
+
+    - match: \S
+      fail: class-property
+
+  class-property-block-body:
+    - meta_scope: meta.block.ahk
+
+    - match: \}
+      scope: punctuation.section.block.end.ahk
+      pop: 1
+
+    - include: comments
+
+    - match: (?i:get)
+      scope: storage.type.accessor.get.ahk
+      push: class-property-accessor
+
+    - match: (?i:set)
+      scope: storage.type.accessor.set.ahk
+      push: class-property-accessor
+
+  class-property-accessor:
+    - include: property-arrow
+
+    - match: (?=\{)
+      set: block-or-pop
+
+  class-property-arrow:
+    - include: property-arrow
+
+    - match: \S
+      fail: class-property
+
+  property-arrow:
+    - include: comments
+    - match: =>
+      scope: keyword.declaration.function.arrow.ahk
+      set:
+        - include: expression-in-a-statement
+        - include: else-pop
+        - include: eol-pop
