@@ -58,7 +58,7 @@ contexts:
     - include: line-comment
 
     - match: (?={{path_dot_ahead}})
-      fail: identifier-without-path
+      pop: 1
 
     - match: (?=\S)
       fail: identifier-next-line

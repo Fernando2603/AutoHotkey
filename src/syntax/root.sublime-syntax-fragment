@@ -15,9 +15,11 @@ include:
   - ./primitives/primitives.sublime-syntax-fragment
   - ./identifiers/identifiers.sublime-syntax-fragment
   - ./operators.sublime-syntax-fragment
+  - ./object-literal.sublime-syntax-fragment
   - ./class/class.sublime-syntax-fragment
   - ./function/function.sublime-syntax-fragment
   - ./statements/statements.sublime-syntax-fragment
+  - ./assignment.sublime-syntax-fragment
 
 contexts:
   main:
@@ -25,6 +27,7 @@ contexts:
       push: statements
 
   statements:
+    - include: expect-assignment
     - include: class-definitions
     - include: flow-statements
     - include: conditional-statements
@@ -54,5 +57,6 @@ contexts:
 
   expression-common:
     - include: group
+    - include: object-literal
     - include: primitives
     - include: operators

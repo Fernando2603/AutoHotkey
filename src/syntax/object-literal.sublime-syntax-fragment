@@ -1,17 +1,76 @@
 %YAML 1.2
 ---
 variables:
-  # property_name: '{{identifier_part}}*{{identifier_break}}'
+  mapping_key: '{{identifier_part}}+{{identifier_break}}'
 
 contexts:
   object-literal:
     - match: \{
       scope: punctuation.section.mapping.begin.ahk
-      set: object-literal-contetns
+      push: object-literal-body
 
-  object-literal-contents:
+  object-literal-body:
     - meta_scope: meta.mapping.ahk
 
     - match: \}
       scope: punctuation.section.mapping.end.ahk
       pop: 1
+
+    - include: comments
+
+    - match: (?={{mapping_key}})
+      push:
+        - object-literal-separator
+        - object-literal-value
+        - object-literal-key-value-separator
+        - object-literal-key
+
+    - include: object-literal-illegal
+
+  object-literal-key:
+    - meta_scope: meta.mapping.key.ahk
+    - clear_scopes: 1
+
+    - match: '{{mapping_key}}'
+      scope: meta.string.ahk string.unquoted.ahk
+      pop: 1
+
+  object-literal-key-value-separator:
+    - meta_scope: meta.mapping.ahk
+    - clear_scopes: 1
+
+    - include: comments
+
+    - match: ':'
+      scope: punctuation.separator.key-value.ahk
+      pop: 1
+
+    # annoying
+    # - match: (?=\S)
+    #   set:
+    #     - include: object-literal-illegal
+    #     - include: eol-pop
+
+  object-literal-value:
+    - meta_scope: meta.mapping.value.ahk
+    - clear_scopes: 1
+
+    - match: (?=[,}])
+      pop: 1
+
+    - include: expression-in-a-sequence
+    - include: object-literal-illegal
+
+  object-literal-separator:
+    - include: comments
+
+    - match: (?=\})
+      pop: 1
+
+    - match: ','
+      scope: punctuation.separator.sequence.ahk
+      pop: 1
+
+  object-literal-illegal:
+    - match: \S*
+      scope: invalid.illegal.mapping.ahk

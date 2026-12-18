@@ -1,0 +1,22 @@
+%YAML 1.2
+---
+contexts:
+  expect-assignment:
+    - match: (?={{space}}*:=)
+      push: assignment
+
+  assignment:
+    - match: :=
+      scope: keyword.operator.assignment.ahk
+      set: assignment-value
+
+  assignment-value:
+    - include: comments
+
+    - match: (?=\{)
+      set:
+        - include: object-literal
+        - include: immediately-pop
+
+    - match: (?=\S)
+      pop: 1

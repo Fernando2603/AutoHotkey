@@ -9,6 +9,14 @@
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
+      "const": "assignment",
+      "description": "assignment.sublime-syntax-fragment"
+    },
+    {
+      "const": "assignment-value",
+      "description": "assignment.sublime-syntax-fragment"
+    },
+    {
       "const": "block",
       "description": "punctuation.sublime-syntax-fragment"
     },
@@ -159,6 +167,10 @@
     {
       "const": "else-statement",
       "description": "conditional-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "expect-assignment",
+      "description": "assignment.sublime-syntax-fragment"
     },
     {
       "const": "expect-class-property",
@@ -451,6 +463,34 @@
     {
       "const": "numbers",
       "description": "numbers.sublime-syntax-fragment"
+    },
+    {
+      "const": "object-literal",
+      "description": "object-literal.sublime-syntax-fragment"
+    },
+    {
+      "const": "object-literal-body",
+      "description": "object-literal.sublime-syntax-fragment"
+    },
+    {
+      "const": "object-literal-illegal",
+      "description": "object-literal.sublime-syntax-fragment"
+    },
+    {
+      "const": "object-literal-key",
+      "description": "object-literal.sublime-syntax-fragment"
+    },
+    {
+      "const": "object-literal-key-value-separator",
+      "description": "object-literal.sublime-syntax-fragment"
+    },
+    {
+      "const": "object-literal-separator",
+      "description": "object-literal.sublime-syntax-fragment"
+    },
+    {
+      "const": "object-literal-value",
+      "description": "object-literal.sublime-syntax-fragment"
     },
     {
       "const": "operators",
