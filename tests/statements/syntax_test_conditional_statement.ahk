@@ -23,7 +23,7 @@
 ;^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.ahk > meta.conditional.ahk
 ;^^^^ source.ahk >> keyword.control.conditional.else.ahk
 ;     ^^ source.ahk >> keyword.control.conditional.if.ahk
-;        ^^^^^^^^^ source.ahk >> variable.other.readwrite.ahk
+;        ^^^^^^^^^ source.ahk >> variable.other.ahk
 {
 ; <- source.ahk > meta.conditional.ahk > meta.block.ahk > punctuation.section.block.begin.ahk
 }
@@ -32,7 +32,7 @@
 ;^^^^^^^^^^^^^^^^^ source.ahk > meta.conditional.ahk
 ;^^^^ source.ahk >> keyword.control.conditional.else.ahk
 ;     ^^ source.ahk >> keyword.control.conditional.if.ahk
-;        ^^^^^^^^^ source.ahk >> variable.other.readwrite.ahk
+;        ^^^^^^^^^ source.ahk >> variable.other.ahk
   do_something()
 ; ^^^^^^^^^^^^ source.ahk - meta-conditional.ahk
  else

@@ -6,3 +6,4 @@ include:
 
   - ./flow-statements/flow-statements.sublime-syntax-fragment
   - ./conditional-statements.sublime-syntax-fragment
+  - ./exception-statements.sublime-syntax-fragment

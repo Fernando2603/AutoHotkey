@@ -36,6 +36,7 @@ contexts:
     - include: class-definitions
     - include: flow-statements
     - include: conditional-statements
+    - include: exception-statements
     - include: expect-function-call-or-declaration
     - include: expression-as-a-statement
 
@@ -515,7 +516,7 @@ contexts:
       scope: variable.function.ahk
       pop: 1
     - match: '{{identifier}}'
-      scope: variable.other.readwrite.ahk
+      scope: variable.other.ahk
       pop: 1
 
   maybe-unset:
@@ -584,7 +585,7 @@ contexts:
       scope: variable.function.ahk
       pop: 1
     - match: '{{property}}'
-      scope: variable.other.readwrite.ahk
+      scope: variable.other.ahk
       pop: 1
 
   item-access:
@@ -755,15 +756,23 @@ contexts:
       fail: function-call-or-declaration
     - match: (?={{identifier}})
       set:
-        - check-function-declaration
+        - check-function-call-or-declaration
         - function-call-argument-list
         - identifier-name
 
-  check-function-declaration:
+  check-function-call-or-declaration:
+    - match: ''
+      branch_point: check-function-call-or-declaration
+      branch:
+        - check-function-declaration-or-fail
+        - immediately-pop-2
+
+  check-function-declaration-or-fail:
     - include: comments
     - match: \{
       fail: function-call-or-declaration
-    - include: else-pop
+    - match: \S
+      fail: check-function-call-or-declaration
 
   function-call-argument-list:
     - meta_content_scope: meta.function-call.identifier.ahk
@@ -879,40 +888,20 @@ contexts:
     - match: (?=\S)
       pop: 1
 
-  meta-statement-break:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.break.ahk
-    - include: immediately-pop
-
-  meta-statement-continue:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.continue.ahk
-    - include: immediately-pop
-
-  meta-statement-return:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.return.ahk
-    - include: immediately-pop
-
-  meta-statement-throw:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.throw.ahk
-    - include: immediately-pop
-
   flow-statements:
     - include: goto-statement
     - match: (?i:Break)\b
       scope: keyword.control.flow.break.ahk
-      push: [meta-statement-break, loop-label]
+      push: loop-label
     - match: (?i:Continue)\b
       scope: keyword.control.flow.continue.ahk
-      push: [meta-statement-continue, loop-label]
+      push: loop-label
     - match: (?i:Return)\b
       scope: keyword.control.flow.return.ahk
-      push: [meta-statement-return, flow-statement-body]
+      push: flow-statement-body
     - match: (?i:Throw)\b
       scope: keyword.control.flow.throw.ahk
-      push: [meta-statement-throw, flow-statement-body]
+      push: flow-statement-body
 
   flow-statement-body:
     - match: (?={{space}}*$)
@@ -970,15 +959,10 @@ contexts:
       scope: punctuation.definition.string.begin.ahk
       set: [meta-double-quoted-string, double-quoted-string-content]
 
-  meta-statement-goto:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.goto.ahk
-    - include: immediately-pop
-
   goto-statement:
     - match: (?i:Goto)\b
       scope: keyword.control.flow.goto.ahk
-      push: [meta-statement-goto, goto-statement-body]
+      push: goto-statement-body
 
   goto-statement-body:
     - match: (?={{space}}*$)
@@ -1000,7 +984,7 @@ contexts:
 
   goto-dynamic-label:
     - match: '{{identifier}}'
-      scope: variable.other.readwrite.ahk
+      scope: variable.other.ahk
       pop: 1
 
   meta-conditional:
@@ -1041,6 +1025,64 @@ contexts:
       pop: 1
     - match: \S
       fail: conditional-block
+
+  meta-exception-try:
+    - meta_include_prototype: false
+    - meta_scope: meta.exception.try.ahk
+    - include: immediately-pop
+
+  meta-exception-catch:
+    - meta_include_prototype: false
+    - meta_scope: meta.exception.catch.ahk
+    - include: immediately-pop
+
+  meta-exception-finally:
+    - meta_include_prototype: false
+    - meta_scope: meta.exception.finally.ahk
+    - include: immediately-pop
+
+  exception-statements:
+    - match: (?i:Try)\b
+      scope: keyword.control.exception.try.ahk
+      push: [meta-exception-try, exception-body]
+    - match: (?i:Catch)\b
+      scope: keyword.control.exception.catch.ahk
+      push: [meta-exception-catch, exception-body, exception-catch-body]
+    - match: (?i:Finally)\b
+      scope: keyword.control.exception.finally.ahk
+      push: [meta-exception-finally, exception-body]
+
+  exception-body:
+    - include: comments
+    - match: (?=\{)
+      set: block-or-pop
+    - match: (?=\S)
+      set:
+        - include: statements
+        - include: immediately-pop
+
+  exception-catch-body:
+    - match: (?=\{)
+      pop: 1
+    - match: (?i:As)\b
+      scope: keyword.control.exception.catch.as.ahk
+      set:
+        - include: generic-name
+        - include: else-pop
+    - match: ','
+      scope: punctuation.separator.sequence.ahk
+      push:
+        - match: '{{builtin_exceptions}}{{identifier_break}}'
+          scope: support.class.exception.ahk
+          pop: 1
+        - match: '{{identifier}}'
+          scope: support.class.ahk
+          pop: 1
+    - match: '{{builtin_exceptions}}{{identifier_break}}'
+      scope: support.class.exception.ahk
+    - match: '{{identifier}}'
+      scope: support.class.ahk
+    - include: else-pop
 
   immediately-pop:
     - meta_include_prototoype: false

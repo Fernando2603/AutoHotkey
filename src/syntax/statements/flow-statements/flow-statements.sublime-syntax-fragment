@@ -5,29 +5,24 @@ include:
   - ./goto-statement.sublime-syntax-fragment
 
 contexts:
-  meta-statement-break: !meta meta.statement.break.ahk
-  meta-statement-continue: !meta meta.statement.continue.ahk
-  meta-statement-return: !meta meta.statement.return.ahk
-  meta-statement-throw: !meta meta.statement.throw.ahk
-
   flow-statements:
     - include: goto-statement
 
     - match: (?i:Break)\b
       scope: keyword.control.flow.break.ahk
-      push: [meta-statement-break, loop-label]
+      push: loop-label
 
     - match: (?i:Continue)\b
       scope: keyword.control.flow.continue.ahk
-      push: [meta-statement-continue, loop-label]
+      push: loop-label
 
     - match: (?i:Return)\b
       scope: keyword.control.flow.return.ahk
-      push: [meta-statement-return, flow-statement-body]
+      push: flow-statement-body
 
     - match: (?i:Throw)\b
       scope: keyword.control.flow.throw.ahk
-      push: [meta-statement-throw, flow-statement-body]
+      push: flow-statement-body
 
   flow-statement-body:
     - match: (?={{space}}*$)

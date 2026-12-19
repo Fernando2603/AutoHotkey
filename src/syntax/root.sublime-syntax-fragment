@@ -31,6 +31,7 @@ contexts:
     - include: class-definitions
     - include: flow-statements
     - include: conditional-statements
+    - include: exception-statements
     - include: expect-function-call-or-declaration
     - include: expression-as-a-statement
 

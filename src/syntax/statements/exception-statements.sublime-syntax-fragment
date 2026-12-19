@@ -1,0 +1,66 @@
+%YAML 1.2
+---
+contexts:
+  meta-exception-try: !meta meta.exception.try.ahk
+  meta-exception-catch: !meta meta.exception.catch.ahk
+  meta-exception-finally: !meta meta.exception.finally.ahk
+
+  exception-statements:
+    - match: (?i:Try)\b
+      scope: keyword.control.exception.try.ahk
+      push:
+        - meta-exception-try
+        - exception-body
+
+    - match: (?i:Catch)\b
+      scope: keyword.control.exception.catch.ahk
+      push:
+        - meta-exception-catch
+        - exception-body
+        - exception-catch-body
+
+    - match: (?i:Finally)\b
+      scope: keyword.control.exception.finally.ahk
+      push:
+        - meta-exception-finally
+        - exception-body
+
+  exception-body:
+    - include: comments
+
+    - match: (?=\{)
+      set: block-or-pop
+
+    - match: (?=\S)
+      set:
+        - include: statements
+        - include: immediately-pop
+
+  exception-catch-body:
+    - match: (?=\{)
+      pop: 1
+
+    - match: (?i:As)\b
+      scope: keyword.control.exception.catch.as.ahk
+      set:
+        - include: generic-name
+        - include: else-pop
+
+    - match: ','
+      scope: punctuation.separator.sequence.ahk
+      push:
+        - match: '{{builtin_exceptions}}{{identifier_break}}'
+          scope: support.class.exception.ahk
+          pop: 1
+
+        - match: '{{identifier}}'
+          scope: support.class.ahk
+          pop: 1
+
+    - match: '{{builtin_exceptions}}{{identifier_break}}'
+      scope: support.class.exception.ahk
+
+    - match: '{{identifier}}'
+      scope: support.class.ahk
+
+    - include: else-pop

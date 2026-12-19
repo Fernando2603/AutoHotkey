@@ -35,5 +35,5 @@ contexts:
       pop: 1
 
     - match: '{{property}}'
-      scope: variable.other.readwrite.ahk
+      scope: variable.other.ahk
       pop: 1

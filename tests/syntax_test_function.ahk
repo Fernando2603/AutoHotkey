@@ -18,7 +18,7 @@
   ; comment
 ; ^^^^^^^^^ source.ahk > meta.function.ahk > meta.block.ahk > comment.line.ahk
   variable := 1
-; ^^^^^^^^ source.ahk > meta.function.ahk > meta.block.ahk > variable.other.readwrite.ahk
+; ^^^^^^^^ source.ahk > meta.function.ahk > meta.block.ahk > variable.other.ahk
 }
 ; <- source.ahk > meta.function.ahk > meta.block.ahk > punctuation.section.block.end.ahk
 
@@ -26,7 +26,7 @@
 ;^^^^^^^^^^^^^ source.ahk > meta.function-call.identifier.ahk > variable.function.ahk
 ;             ^ source.ahk > meta.function-call.arguments.ahk > punctuation.section.arguments.begin.ahk
 ;              ^ source.ahk > meta.function-call.arguments.ahk > keyword.operator.reference.ahk
-;               ^^^^ source.ahk > meta.function-call.arguments.ahk > variable.other.readwrite.ahk
+;               ^^^^ source.ahk > meta.function-call.arguments.ahk > variable.other.ahk
 ;                   ^ source.ahk > meta.function-call.arguments.ahk > storage.modifier.optional.ahk
 ;                    ^ source.ahk > meta.function-call.arguments.ahk > punctuation.separator.arguments.ahk
 ;                      ^^^^ source.ahk > meta.function-call.arguments.ahk > constant.language.boolean.true.ahk
@@ -35,6 +35,6 @@
 ;                             ^ source.ahk > meta.function-call.arguments.ahk > punctuation.separator.arguments.ahk
 ;                               ^^^^^^^^ source.ahk > meta.function-call.arguments.ahk > meta.string.ahk > string
 ;                                       ^ source.ahk > meta.function-call.arguments.ahk > punctuation.separator.arguments.ahk
-;                                         ^^^^ source.ahk > meta.function-call.arguments.ahk > variable.other.readwrite.ahk
+;                                         ^^^^ source.ahk > meta.function-call.arguments.ahk > variable.other.ahk
 ;                                             ^ source.ahk > meta.function-call.arguments.ahk > keyword.operator.variadic.ahk
 ;                                              ^ source.ahk > meta.function-call.arguments.ahk > punctuation.section.arguments.end.ahk

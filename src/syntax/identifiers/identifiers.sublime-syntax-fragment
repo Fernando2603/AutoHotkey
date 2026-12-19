@@ -168,7 +168,7 @@ contexts:
       pop: 1
 
     - match: '{{identifier}}'
-      scope: variable.other.readwrite.ahk
+      scope: variable.other.ahk
       pop: 1
 
   # maybe var? implementation also support AutoHotkey v2.1-alpha

@@ -1,23 +1,23 @@
 ; SYNTAX TEST "Packages/AutoHotkey/AutoHotkey.sublime-syntax"
 
  goto ; comment
-;^^^^ source.ahk > meta.statement.goto.ahk > keyword.control.flow.goto.ahk
-;     ^^^^^^^^^ comment.line.ahk - meta.statement.goto.ahk
+;^^^^ source.ahk > keyword.control.flow.goto.ahk
+;     ^^^^^^^^^ comment.line.ahk
 
  goto label ; comment
-;^^^^ source.ahk > meta.statement.goto.ahk > keyword.control.flow.goto.ahk
-;     ^^^^^ source.ahk > meta.statement.goto.ahk > entity.name.label.ahk
-;           ^^^^^^^^^ comment.line.ahk - meta.statement.goto.ahk
+;^^^^ source.ahk > keyword.control.flow.goto.ahk
+;     ^^^^^ source.ahk > entity.name.label.ahk
+;           ^^^^^^^^^ comment.line.ahk
 
  goto("label")
-;^^^^ source.ahk > meta.statement.goto.ahk > keyword.control.flow.goto.ahk
-;     ^ source.ahk > meta.statement.goto.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.begin.ahk
-;      ^^^^^ source.ahk > meta.statement.goto.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk
-;           ^ source.ahk > meta.statement.goto.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.end.ahk
+;^^^^ source.ahk > keyword.control.flow.goto.ahk
+;     ^ source.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.begin.ahk
+;      ^^^^^ source.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk
+;           ^ source.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.end.ahk
 
  goto(dynamic_label)
-;^^^^ source.ahk > meta.statement.goto.ahk > keyword.control.flow.goto.ahk
-;     ^^^^^^^^^^^^^ source.ahk > meta.statement.goto.ahk > meta.group.ahk > variable.other.readwrite.ahk
+;^^^^ source.ahk > keyword.control.flow.goto.ahk
+;     ^^^^^^^^^^^^^ source.ahk > meta.group.ahk > variable.other.ahk
 
 goto( ; comment
 ;     ^^^^^^^^^ comment.line.ahk
@@ -46,31 +46,31 @@ goto( ; comment
 )
 
  break ; comment
-;^^^^^ source.ahk > meta.statement.break.ahk > keyword.control.flow.break.ahk
-;     ^^^^^^^^^^ source.ahk - meta.statement.break.ahk
+;^^^^^ source.ahk > keyword.control.flow.break.ahk
+;     ^^^^^^^^^^ source.ahk
 
  break 1 ; comment
-;^^^^^ source.ahk > meta.statement.break.ahk > keyword.control.flow.break.ahk
-;      ^ source.ahk > meta.statement.break.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
-;       ^^^^^^^^^^ source.ahk - meta.statement.break.ahk
+;^^^^^ source.ahk > keyword.control.flow.break.ahk
+;      ^ source.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
+;       ^^^^^^^^^^ source.ahk
 
  break label
-;^^^^^ source.ahk > meta.statement.break.ahk > keyword.control.flow.break.ahk
-;      ^^^^^ source.ahk > meta.statement.break.ahk > entity.name.label.ahk
+;^^^^^ source.ahk > keyword.control.flow.break.ahk
+;      ^^^^^ source.ahk > entity.name.label.ahk
 
  break(1)
-;^^^^^ source.ahk > meta.statement.break.ahk > keyword.control.flow.break.ahk
-;     ^ source.ahk > meta.statement.break.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
-;      ^ source.ahk > meta.statement.break.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
-;       ^ source.ahk > meta.statement.break.ahk > meta.group.ahk > punctuation.section.group.end.ahk
+;^^^^^ source.ahk > keyword.control.flow.break.ahk
+;     ^ source.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
+;      ^ source.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
+;       ^ source.ahk > meta.group.ahk > punctuation.section.group.end.ahk
 
  break("label")
-;^^^^^ source.ahk > meta.statement.break.ahk > keyword.control.flow.break.ahk
-;     ^ source.ahk > meta.statement.break.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
-;      ^ source.ahk > meta.statement.break.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.begin.ahk
-;       ^^^^^ source.ahk > meta.statement.break.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk
-;            ^ source.ahk > meta.statement.break.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.end.ahk
-;             ^ source.ahk > meta.statement.break.ahk > meta.group.ahk > punctuation.section.group.end.ahk
+;^^^^^ source.ahk > keyword.control.flow.break.ahk
+;     ^ source.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
+;      ^ source.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.begin.ahk
+;       ^^^^^ source.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk
+;            ^ source.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.end.ahk
+;             ^ source.ahk > meta.group.ahk > punctuation.section.group.end.ahk
 
 
 break( ; comment
@@ -87,36 +87,36 @@ break( ; comment
 )
 
  break (1)
-;^^^^^ source.ahk > meta.statement.break.ahk > keyword.control.flow.break.ahk
-;      ^^^ source.ahk > meta.statement.break.ahk > invalid.illegal.label.ahk
+;^^^^^ source.ahk > keyword.control.flow.break.ahk
+;      ^^^ source.ahk > invalid.illegal.label.ahk
 
 
  continue ; comment
-;^^^^^^^^ source.ahk > meta.statement.continue.ahk > keyword.control.flow.continue.ahk
-;         ^^^^^^^^^^ source.ahk - meta.statement.continue.ahk
+;^^^^^^^^ source.ahk > keyword.control.flow.continue.ahk
+;         ^^^^^^^^^^ source.ahk
 
  continue 1 ; comment
-;^^^^^^^^ source.ahk > meta.statement.continue.ahk > keyword.control.flow.continue.ahk
-;         ^ source.ahk > meta.statement.continue.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
-;           ^^^^^^^^^^ source.ahk - meta.statement.continue.ahk
+;^^^^^^^^ source.ahk > keyword.control.flow.continue.ahk
+;         ^ source.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
+;           ^^^^^^^^^^ source.ahk
 
  continue label
-;^^^^^^^^ source.ahk > meta.statement.continue.ahk > keyword.control.flow.continue.ahk
-;         ^^^^^ source.ahk > meta.statement.continue.ahk > entity.name.label.ahk
+;^^^^^^^^ source.ahk > keyword.control.flow.continue.ahk
+;         ^^^^^ source.ahk > entity.name.label.ahk
 
  continue(1)
-;^^^^^^^^ source.ahk > meta.statement.continue.ahk > keyword.control.flow.continue.ahk
-;        ^ source.ahk > meta.statement.continue.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
-;         ^ source.ahk > meta.statement.continue.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
-;          ^ source.ahk > meta.statement.continue.ahk > meta.group.ahk > punctuation.section.group.end.ahk
+;^^^^^^^^ source.ahk > keyword.control.flow.continue.ahk
+;        ^ source.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
+;         ^ source.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
+;          ^ source.ahk > meta.group.ahk > punctuation.section.group.end.ahk
 
  continue("label")
-;^^^^^^^^ source.ahk > meta.statement.continue.ahk > keyword.control.flow.continue.ahk
-;        ^ source.ahk > meta.statement.continue.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
-;         ^ source.ahk > meta.statement.continue.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.begin.ahk
-;          ^^^^^ source.ahk > meta.statement.continue.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk
-;               ^ source.ahk > meta.statement.continue.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.end.ahk
-;                ^ source.ahk > meta.statement.continue.ahk > meta.group.ahk > punctuation.section.group.end.ahk
+;^^^^^^^^ source.ahk > keyword.control.flow.continue.ahk
+;        ^ source.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
+;         ^ source.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.begin.ahk
+;          ^^^^^ source.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk
+;               ^ source.ahk > meta.group.ahk > meta.string.ahk > string.quoted.double.ahk > punctuation.definition.string.end.ahk
+;                ^ source.ahk > meta.group.ahk > punctuation.section.group.end.ahk
 
 
 continue( ; comment
@@ -133,37 +133,37 @@ continue( ; comment
 )
 
  continue (1)
-;^^^^^^^^ source.ahk > meta.statement.continue.ahk > keyword.control.flow.continue.ahk
-;         ^^^ source.ahk > meta.statement.continue.ahk > invalid.illegal.label.ahk
+;^^^^^^^^ source.ahk > keyword.control.flow.continue.ahk
+;         ^^^ source.ahk > invalid.illegal.label.ahk
 
 
  return
-;^^^^^^ source.ahk > meta.statement.return.ahk > keyword.control.flow.return.ahk
+;^^^^^^ source.ahk > keyword.control.flow.return.ahk
 
  return 1 + 2
-;^^^^^^ source.ahk > meta.statement.return.ahk > keyword.control.flow.return.ahk
-;       ^ source.ahk > meta.statement.return.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
-;       ^^^^^ source.ahk > meta.statement.return.ahk
+;^^^^^^ source.ahk > keyword.control.flow.return.ahk
+;       ^ source.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
+;       ^^^^^ source.ahk
 
  return(1)
-;^^^^^^ source.ahk > meta.statement.return.ahk > keyword.control.flow.return.ahk
-;      ^ source.ahk > meta.statement.return.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
-;       ^ source.ahk > meta.statement.return.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
-;        ^ source.ahk > meta.statement.return.ahk > meta.group.ahk > punctuation.section.group.end.ahk
+;^^^^^^ source.ahk > keyword.control.flow.return.ahk
+;      ^ source.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
+;       ^ source.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
+;        ^ source.ahk > meta.group.ahk > punctuation.section.group.end.ahk
 
  return (1)
-;^^^^^^ source.ahk > meta.statement.return.ahk > keyword.control.flow.return.ahk
-;       ^ source.ahk > meta.statement.return.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
-;        ^ source.ahk > meta.statement.return.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
-;         ^ source.ahk > meta.statement.return.ahk > meta.group.ahk > punctuation.section.group.end.ahk
+;^^^^^^ source.ahk > keyword.control.flow.return.ahk
+;       ^ source.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
+;        ^ source.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
+;         ^ source.ahk > meta.group.ahk > punctuation.section.group.end.ahk
 
  return (
-;^^^^^^ source.ahk > meta.statement.return.ahk > keyword.control.flow.return.ahk
-;       ^ source.ahk > meta.statement.return.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
+;^^^^^^ source.ahk > keyword.control.flow.return.ahk
+;       ^ source.ahk > meta.group.ahk > punctuation.section.group.begin.ahk
   1
-; ^ source.ahk > meta.statement.return.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
+; ^ source.ahk > meta.group.ahk > meta.number.integer.decimal.ahk > constant.numeric.value.ahk
 )
-; <- source.ahk > meta.statement.return.ahk > meta.group.ahk > punctuation.section.group.end.ahk
+; <- source.ahk > meta.group.ahk > punctuation.section.group.end.ahk
 
  throw ValueError("message")
-;^^^^^ source.ahk > meta.statement.throw.ahk > keyword.control.flow.throw.ahk
+;^^^^^ source.ahk > keyword.control.flow.throw.ahk

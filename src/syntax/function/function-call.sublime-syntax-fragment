@@ -7,17 +7,25 @@ contexts:
 
     - match: (?={{identifier}})
       set:
-        - check-function-declaration
+        - check-function-call-or-declaration
         - function-call-argument-list
         - identifier-name
 
-  check-function-declaration:
+  check-function-call-or-declaration:
+    - match: ''
+      branch_point: check-function-call-or-declaration
+      branch:
+        - check-function-declaration-or-fail
+        - immediately-pop-2
+
+  check-function-declaration-or-fail:
     - include: comments
 
     - match: \{
       fail: function-call-or-declaration
 
-    - include: else-pop
+    - match: \S
+      fail: check-function-call-or-declaration
 
   function-call-argument-list:
     - meta_content_scope: meta.function-call.identifier.ahk

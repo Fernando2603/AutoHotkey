@@ -1,12 +1,10 @@
 %YAML 1.2
 ---
 contexts:
-  meta-statement-goto: !meta meta.statement.goto.ahk
-
   goto-statement:
     - match: (?i:Goto)\b
       scope: keyword.control.flow.goto.ahk
-      push: [meta-statement-goto, goto-statement-body]
+      push: goto-statement-body
 
   goto-statement-body:
     - match: (?={{space}}*$)
@@ -31,5 +29,5 @@ contexts:
 
   goto-dynamic-label:
     - match: '{{identifier}}'
-      scope: variable.other.readwrite.ahk
+      scope: variable.other.ahk
       pop: 1

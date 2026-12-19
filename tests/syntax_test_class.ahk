@@ -11,16 +11,16 @@
 
   InstanceVar := Expression
 ; ^^^^^^^^^^^^^^^^^^^^^^^^^ source.ahk > meta.class.ahk > meta.block.ahk
-; ^^^^^^^^^^^ source.ahk >>> variable.other.readwrite.ahk
+; ^^^^^^^^^^^ source.ahk >>> variable.other.ahk
 ;             ^^ source.ahk >>> keyword.operator.assignment.ahk
-;                ^^^^^^^^^^ source.ahk >>> variable.other.readwrite.ahk
+;                ^^^^^^^^^^ source.ahk >>> variable.other.ahk
 
   static ClassVar := Expression
 ; ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.ahk > meta.class.ahk > meta.block.ahk
 ; ^^^^^^ source.ahk >>> storage.modifier.access.static.ahk
-;        ^^^^^^^^ source.ahk >>> variable.other.readwrite.ahk
+;        ^^^^^^^^ source.ahk >>> variable.other.ahk
 ;                 ^^ source.ahk >>> keyword.operator.assignment.ahk
-;                    ^^^^^^^^^^ source.ahk >>> variable.other.readwrite.ahk
+;                    ^^^^^^^^^^ source.ahk >>> variable.other.ahk
 
   class NestedClass
 ; ^^^^^^^^^^^^^^^^^ source.ahk > meta.class.ahk > meta.block.ahk > meta.class.ahk

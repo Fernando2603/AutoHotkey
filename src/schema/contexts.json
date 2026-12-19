@@ -61,7 +61,11 @@
       "description": "builtin-variable.sublime-syntax-fragment"
     },
     {
-      "const": "check-function-declaration",
+      "const": "check-function-call-or-declaration",
+      "description": "function-call.sublime-syntax-fragment"
+    },
+    {
+      "const": "check-function-declaration-or-fail",
       "description": "function-call.sublime-syntax-fragment"
     },
     {
@@ -167,6 +171,18 @@
     {
       "const": "else-statement",
       "description": "conditional-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "exception-body",
+      "description": "exception-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "exception-catch-body",
+      "description": "exception-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "exception-statements",
+      "description": "exception-statements.sublime-syntax-fragment"
     },
     {
       "const": "expect-assignment",
@@ -445,6 +461,18 @@
       "description": "strings.sublime-syntax-fragment"
     },
     {
+      "const": "meta-exception-catch",
+      "description": "exception-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-exception-finally",
+      "description": "exception-statements.sublime-syntax-fragment"
+    },
+    {
+      "const": "meta-exception-try",
+      "description": "exception-statements.sublime-syntax-fragment"
+    },
+    {
       "const": "meta-function",
       "description": "function-declaration.sublime-syntax-fragment"
     },
@@ -459,26 +487,6 @@
     {
       "const": "meta-single-quoted-string",
       "description": "strings.sublime-syntax-fragment"
-    },
-    {
-      "const": "meta-statement-break",
-      "description": "flow-statements.sublime-syntax-fragment"
-    },
-    {
-      "const": "meta-statement-continue",
-      "description": "flow-statements.sublime-syntax-fragment"
-    },
-    {
-      "const": "meta-statement-goto",
-      "description": "goto-statement.sublime-syntax-fragment"
-    },
-    {
-      "const": "meta-statement-return",
-      "description": "flow-statements.sublime-syntax-fragment"
-    },
-    {
-      "const": "meta-statement-throw",
-      "description": "flow-statements.sublime-syntax-fragment"
     },
     {
       "const": "numbers",
