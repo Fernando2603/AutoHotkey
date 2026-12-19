@@ -4,7 +4,7 @@ contexts:
   meta-property: !meta meta.property.ahk
 
   expect-class-property:
-    - match: (?=^{{space}}*{{identifier_name}})
+    - match: (?=^{{space}}*{{identifier}})
       branch_point: class-property
       branch:
         - class-property-with-block
@@ -25,16 +25,16 @@ contexts:
         - class-property-name
 
   class-property-name:
-    - match: (?={{identifier_name}}{{space}}*:=)
+    - match: (?={{identifier}}{{space}}*:=)
       fail: class-property
 
-    - match: (?={{identifier_name}}\()
+    - match: (?={{identifier}}\()
       fail: class-property
 
-    - match: (?={{identifier_name}}{{space}}*{{identifier_name}})
+    - match: (?={{identifier}}{{space}}*{{identifier}})
       fail: class-property
 
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: entity.name.property.ahk
       set: class-property-parameter-list
 

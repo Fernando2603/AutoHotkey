@@ -5,7 +5,7 @@ contexts:
     - match: '{{builtin_variables}}\('
       fail: function-call-or-declaration
 
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       set:
         - check-function-declaration
         - function-call-argument-list

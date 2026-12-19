@@ -15,15 +15,14 @@ variables:
   identifier_start: (?:[_a-zA-Z\P{ASCII}])
   identifier_part: (?:[_a-zA-Z0-9\P{ASCII}])
   identifier_break: (?!{{identifier_part}})
-  identifier_name: (?:{{identifier_start}}{{identifier_part}}*{{identifier_break}})
-  path_dot_ahead: '{{space}}*(?=\.({{member_name}}|%))'
+  identifier: (?:{{identifier_start}}{{identifier_part}}*{{identifier_break}})
+  property: (?:{{identifier_part}}+{{identifier_break}})
+  path_dot_ahead: '{{space}}*(?=\.({{property}}|%))'
   builtin_classes: (?i:RegExMatchInfo|ClipboardAll|ComObjArray|ComValueRef|Enumerator|BoundFunc|ComObject|InputHook|Primitive|ComValue|Closure|Integer|MenuBar|Buffer|Number|Object|String|VarRef|Array|Class|Float|File|Func|Menu|Any|Gui|Map)
   builtin_exceptions: (?i:ZeroDivisionError|UnsetItemError|PropertyError|TimeoutError|MemberError|MemoryError|MethodError|TargetError|IndexError|UnsetError|ValueError|TypeError|OSError|Error)
   builtin_functions: (?i:SetDefaultMouseSpeed|SetStoreCapsLockMode|ControlChooseString|ControlHideDropDown|ControlShowDropDown|DetectHiddenWindows|EditGetSelectedText|ControlChooseIndex|DriveGetFileSystem|EditGetCurrentLine|FileCreateShortcut|ListViewGetContent|MonitorGetWorkArea|ProcessSetPriority|SetScrollLockState|WinGetControlsHwnd|WinMinimizeAllUndo|ControlDeleteItem|ControlGetChecked|ControlGetClassNN|ControlGetEnabled|ControlGetExStyle|ControlGetVisible|ControlSetChecked|ControlSetEnabled|ControlSetExStyle|DriveGetSpaceFree|EditGetCurrentCol|HotIfWinNotActive|MonitorGetPrimary|OnClipboardChange|SetTitleMatchMode|SoundGetInterface|SysGetIPAddresses|VarSetStrCapacity|WinActivateBottom|WinGetProcessName|WinGetProcessPath|WinGetTransparent|WinSetAlwaysOnTop|WinSetTransparent|ControlGetChoice|DetectHiddenText|DriveGetCapacity|DriveGetStatusCD|EditGetLineCount|FileRecycleEmpty|HotIfWinNotExist|InstallKeybdHook|InstallMouseHook|ObjFromPtrAddRef|ProcessGetParent|ProcessWaitClose|SetCapsLockState|StatusBarGetText|WinGetTransColor|WinSetTransColor|WinWaitNotActive|ControlFindItem|ControlGetFocus|ControlGetIndex|ControlGetItems|ControlGetStyle|ControlSendText|ControlSetStyle|FileGetShortcut|GuiCtrlFromHwnd|MonitorGetCount|ObjOwnPropCount|SetControlDelay|SetNumLockState|WinGetClientPos|CallbackCreate|ControlAddItem|ControlGetHwnd|ControlGetText|ControlSetText|DriveGetSerial|DriveGetStatus|FileGetVersion|HotIfWinActive|MenuFromHandle|MonitorGetName|MouseClickDrag|ObjGetCapacity|ObjSetCapacity|ProcessGetName|ProcessGetPath|SoundGetVolume|SoundSetVolume|WinGetControls|WinMinimizeAll|ComObjConnect|ComObjFromPtr|ControlGetPos|DriveGetLabel|DriveSetLabel|FileGetAttrib|FileSetAttrib|HotIfWinExist|ObjBindMethod|ObjHasOwnProp|PixelGetColor|SetMouseDelay|SetWorkingDir|StatusBarWait|WinGetExStyle|WinMoveBottom|WinSetEnabled|WinSetExStyle|WinWaitActive|CallbackFree|ComObjActive|ControlClick|ControlFocus|DriveGetList|DriveGetType|DriveRetract|FileEncoding|ObjPtrAddRef|ProcessClose|ProcessExist|RegCreateKey|RegDeleteKey|RegExReplace|SoundGetMute|SoundGetName|SoundSetMute|WinGetIDLast|WinGetMinMax|WinSetRegion|WinWaitClose|CaretGetPos|ComObjFlags|ComObjQuery|ComObjValue|ControlHide|ControlMove|ControlSend|ControlShow|DriveUnlock|EditGetLine|FileGetSize|FileGetTime|FileInstall|FileRecycle|FileSetTime|GetKeyState|GuiFromHwnd|ImageSearch|ListHotkeys|LoadPicture|MouseGetPos|ObjOwnProps|OutputDebug|PixelSearch|PostMessage|ProcessWait|SendMessage|SetKeyDelay|SetWinDelay|TraySetIcon|WinActivate|WinGetClass|WinGetCount|WinGetStyle|WinGetTitle|WinMaximize|WinMinimize|WinSetStyle|WinSetTitle|BlockInput|ComObjType|DriveEject|FileAppend|FileDelete|FileSelect|FormatTime|GetKeyName|IL_Destroy|KeyHistory|MenuSelect|MonitorGet|MouseClick|ObjFromPtr|ObjGetBase|ObjRelease|ObjSetBase|Persistent|RegExMatch|SetRegView|StrCompare|StrReplace|VerCompare|WinGetList|WinGetText|WinMoveTop|WinRestore|ComObjGet|CoordMode|DirCreate|DirDelete|DirSelect|DriveLock|EditPaste|FileExist|GetMethod|HasMethod|HotString|IL_Create|IniDelete|IsInteger|ListLines|MouseMove|ObjAddRef|OnMessage|RegDelete|SendEvent|SendInput|SendLevel|SoundBeep|SoundPlay|SplitPath|WinActive|WinGetPID|WinGetPos|WinRedraw|ClipWait|Critical|DateDiff|DirExist|FileCopy|FileMove|FileOpen|FileRead|GetKeySC|GetKeyVK|IniWrite|InputBox|IsNumber|IsObject|IsSetRef|IsXDigit|ListVars|RegWrite|SendMode|SendPlay|SendText|SetTimer|Shutdown|StrLower|StrSplit|StrTitle|StrUpper|WinClose|WinExist|WinGetID|ComCall|DateAdd|DirCopy|DirMove|DllCall|ExitApp|HasBase|HasProp|IniRead|IsAlnum|IsAlpha|IsDigit|IsFloat|IsLower|IsSpace|IsUpper|KeyWait|OnError|RegRead|RunWait|Suspend|ToolTip|TrayTip|WinHide|WinKill|WinMove|WinShow|WinWait|EnvGet|EnvSet|Format|Hotkey|IL_Add|IsTime|MsgBox|NumGet|NumPut|ObjPtr|OnExit|Random|Reload|StrGet|StrLen|StrPtr|StrPut|SubStr|SysGet|Thread|Click|Floor|HotIf|InStr|IsSet|LTrim|Pause|Round|RTrim|RunAs|Sleep|ACos|ASin|ATan|Ceil|Edit|Exit|Send|Sort|Sqrt|Trim|Type|Abs|Chr|Cos|Exp|Log|Max|Min|Mod|Ord|Run|Sin|Tan|Ln)
   builtin_variables: (?i:A_HotkeyModifierTimeout|A_MaxHotkeysPerInterval|A_LoopFileTimeAccessed|A_LoopFileTimeModified|A_TimeSincePriorHotkey|A_DetectHiddenWindows|A_LoopFileTimeCreated|A_LoopRegTimeModified|A_TimeSinceThisHotkey|A_TitleMatchModeSpeed|A_DefaultMouseSpeed|A_InitialWorkingDir|A_LoopFileShortName|A_LoopFileShortPath|A_StoreCapsLockMode|A_CoordModeToolTip|A_DetectHiddenText|A_LoopFileFullPath|A_TimeIdleKeyboard|A_TimeIdlePhysical|A_AllowMainWindow|A_KeyDurationPlay|A_StartMenuCommon|A_CoordModeCaret|A_CoordModeMouse|A_CoordModePixel|A_HotkeyInterval|A_LoopFileAttrib|A_LoopFileSizeKB|A_LoopFileSizeMB|A_MouseDelayPlay|A_ProgramsCommon|A_ScriptFullPath|A_TitleMatchMode|A_AppDataCommon|A_CoordModeMenu|A_DesktopCommon|A_LoopFileIsDir|A_StartupCommon|A_TimeIdleMouse|A_ComputerName|A_ControlDelay|A_FileEncoding|A_KeyDelayPlay|A_LoopFileName|A_LoopFilePath|A_LoopFileSize|A_LoopReadLine|A_ProgramFiles|A_ScreenHeight|A_IsSuspended|A_KeyDuration|A_LoopFileDir|A_LoopFileExt|A_LoopRegName|A_LoopRegType|A_MenuMaskKey|A_MyDocuments|A_PriorHotkey|A_ScreenWidth|A_AhkVersion|A_IconHidden|A_IconNumber|A_IsCompiled|A_IsCritical|A_LineNumber|A_LoopRegKey|A_MouseDelay|A_ScriptHwnd|A_ScriptName|A_ThisHotkey|A_WorkingDir|A_Clipboard|A_EventInfo|A_Is64bitOS|A_LastError|A_ListLines|A_LoopField|A_OSVersion|A_ScreenDPI|A_ScriptDir|A_SendLevel|A_StartMenu|A_TickCount|A_IconFile|A_IsPaused|A_KeyDelay|A_Language|A_LineFile|A_PriorKey|A_Programs|A_SendMode|A_ThisFunc|A_TimeIdle|A_TrayMenu|A_UserName|A_WinDelay|A_AhkPath|A_AppData|A_ComSpec|A_Desktop|A_EndChar|A_IconTip|A_IsAdmin|A_PtrSize|A_RegView|A_Startup|A_Cursor|A_NowUTC|A_WinDir|A_Index|A_Space|A_YWeek|A_Args|A_DDDD|A_Hour|A_MMMM|A_MSec|A_Temp|A_WDay|A_YDay|A_YYYY|A_DDD|A_Min|A_MMM|A_Now|A_Sec|A_Tab|A_DD|A_MM)
   illegal_names: (?i:Contains|Continue|Finally|Global|Return|Static|Switch|Break|Catch|False|IsSet|Local|Super|Throw|Unset|Until|While|Case|Else|Goto|Loop|True|And|For|Not|Try|As|If|In|Is|Or)
-  member_name: (?:{{identifier_part}}+{{identifier_break}})
-  mapping_key: '{{identifier_part}}+{{identifier_break}}'
   space: "[ \t]"
 
 contexts:
@@ -33,6 +32,7 @@ contexts:
 
   statements:
     - include: expect-assignment
+    - include: expect-label
     - include: class-definitions
     - include: flow-statements
     - include: conditional-statements
@@ -65,6 +65,8 @@ contexts:
     - include: object-literal
     - include: primitives
     - include: operators
+    - include: illegal-stray-block
+    - include: illegal-stray-group
 
   meta-block:
     - meta_include_prototype: false
@@ -106,6 +108,14 @@ contexts:
     - include: group
     - include: immediately-pop
 
+  illegal-stray-block:
+    - match: \}
+      scope: invalid.illegal.stray.ahk
+
+  illegal-stray-group:
+    - match: \)
+      scope: invalid.illegal.stray.ahk
+
   comments:
     - include: line-comment
     - include: block-comment
@@ -124,14 +134,14 @@ contexts:
 
   block-comment:
     - match: (?=^{{space}}*/\*)
-      push: block-comment-body
+      push: block-comment-start
 
-  block-comment-body:
+  block-comment-start:
     - match: /\*
       scope: punctuation.definition.comment.block.ahk
-      set: block-comment-content
+      set: block-comment-body
 
-  block-comment-content:
+  block-comment-body:
     - meta_include_prototype: false
     - meta_scope: comment.block.ahk
     - match: ^{{space}}*(\*/)|(\*/){{space}}*$
@@ -139,6 +149,76 @@ contexts:
         1: punctuation.definition.comment.block.ahk
         2: punctuation.definition.comment.block.ahk
       pop: 1
+
+  object-literal:
+    - match: \{
+      scope: punctuation.section.mapping.begin.ahk
+      push: object-literal-body
+
+  object-literal-body:
+    - meta_scope: meta.mapping.ahk
+    - match: \}
+      scope: punctuation.section.mapping.end.ahk
+      pop: 1
+    - include: comments
+    - match: (?={{property}})
+      push:
+        - object-literal-separator
+        - object-literal-value
+        - object-literal-key-value-separator
+        - object-literal-key
+    - include: object-literal-illegal
+
+  object-literal-key:
+    - meta_scope: meta.mapping.key.ahk
+    - clear_scopes: 1
+    - match: '{{property}}'
+      scope: meta.string.ahk string.unquoted.ahk
+      pop: 1
+
+  object-literal-key-value-separator:
+    - meta_scope: meta.mapping.ahk
+    - clear_scopes: 1
+    - include: comments
+    - match: ':'
+      scope: punctuation.separator.key-value.ahk
+      pop: 1
+
+  object-literal-value:
+    - meta_scope: meta.mapping.value.ahk
+    - clear_scopes: 1
+    - match: (?=[,}])
+      pop: 1
+    - include: expression-in-a-sequence
+    - include: object-literal-illegal
+
+  object-literal-separator:
+    - include: comments
+    - match: (?=\})
+      pop: 1
+    - match: ','
+      scope: punctuation.separator.sequence.ahk
+      pop: 1
+
+  object-literal-illegal:
+    - match: \S*
+      scope: invalid.illegal.mapping.ahk
+
+  operators:
+    - match: '!==|[=!~<>]='
+      scope: keyword.operator.comparison.ahk
+    - match: (?:[-+/*^&|\.:]|>>>|<<|>>|//)=
+      scope: keyword.operator.assignment.ahk
+    - match: \+\+|--|//|\*\*|[-+/*]
+      scope: keyword.operator.arithmetic.ahk
+    - match: \?\?|&&|\|\||!|\b(?i:IS|OR|AND|NOT)\b
+      scope: keyword.operator.logical.ahk
+    - match: '>>>|>>|<<|[&|^~]'
+      scope: keyword.operator.bitwise.ahk
+    - match: '[<>=]'
+      scope: keyword.operator.comparison.ahk
+    - match: (?<={{space}})\.(?={{space}}|$)
+      scope: keyword.operator.concatenation.ahk
 
   primitives:
     - include: booleans
@@ -150,7 +230,7 @@ contexts:
     - meta_include_prototype: false
     - match: (?=\s+;)
       pop: 1
-    - match: (?={{space}}*)(:=)
+    - match: :=
       scope: invalid.illegal.assignment.ahk
       pop: 1
     - include: else-pop
@@ -324,16 +404,16 @@ contexts:
       push: illegal-assignment
 
   identifiers:
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       branch_point: identifier-without-path
       branch:
         - identifier
         - identifier-path
 
   identifier:
-    - match: (?={{identifier_name}}\()
+    - match: (?={{identifier}}\()
       set: [maybe-identifier-path, function-call-argument-list, identifier-name]
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       set: [maybe-identifier-path, after-expression, identifier-name]
     - include: immediately-pop
 
@@ -356,19 +436,19 @@ contexts:
 
   identifier-path:
     - meta_scope: meta.path.ahk
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       push: [identifier-path-continuation, after-expression, identifier-path-name]
     - include: immediately-pop
 
   identifier-path-content:
     - include: line-comment
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       set: [identifier-path-continuation, after-expression, identifier-path-name]
-    - match: '{{space}}*(\.)(?={{member_name}}|%)'
+    - match: '{{space}}*(\.)(?={{property}}|%)'
       captures:
         1: punctuation.accessor.dot.ahk
       set: [identifier-path-continuation, member-access]
-    - match: (?={{member_name}}\()
+    - match: (?={{property}}\()
       set:
         - identifier-path-continuation
         - function-call-argument-list
@@ -381,14 +461,14 @@ contexts:
     - match: (?={{space}}*(?:;|$))
       branch_point: path-continuation
       branch:
-        - path-continuation-lookahead
+        - identifier-path-continuation-lookahead
         - immediately-pop-2
     - include: immediately-pop
 
-  path-continuation-lookahead:
+  identifier-path-continuation-lookahead:
     - include: line-comment
     - match: \s*$
-      set: path-continuation-lookahead
+      set: identifier-path-continuation-lookahead
     - match: (?={{path_dot_ahead}})
       pop: 1
     - match: (?=\S)
@@ -431,10 +511,10 @@ contexts:
       pop: 1
 
   generic-name:
-    - match: '{{identifier_name}}(?=\()'
+    - match: '{{identifier}}(?=\()'
       scope: variable.function.ahk
       pop: 1
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: variable.other.readwrite.ahk
       pop: 1
 
@@ -470,7 +550,7 @@ contexts:
 
   builtin-variable:
     - match: '{{builtin_variables}}(?=\()'
-      scope: support.variable.builtin.ahk invalid.illegal.ahk
+      scope: support.variable.builtin.ahk invalid.illegal.call.ahk
       pop: 1
     - match: '{{builtin_variables}}{{identifier_break}}'
       scope: support.variable.builtin.ahk
@@ -485,9 +565,9 @@ contexts:
     - match: '%'
       scope: punctuation.section.interpolation.begin.ahk
       set: [after-expression, dynamic-deref]
-    - match: (?={{member_name}}\()
+    - match: (?={{property}}\()
       set: [after-expression, function-call-argument-list, member-name]
-    - match: (?={{member_name}})
+    - match: (?={{property}})
       set: [after-expression, member-name]
     - include: else-pop
     - include: eol-pop
@@ -500,10 +580,10 @@ contexts:
     - include: expression-in-a-group
 
   member-name:
-    - match: '{{member_name}}(?=\()'
+    - match: '{{property}}(?=\()'
       scope: variable.function.ahk
       pop: 1
-    - match: '{{member_name}}'
+    - match: '{{property}}'
       scope: variable.other.readwrite.ahk
       pop: 1
 
@@ -519,76 +599,6 @@ contexts:
       pop: 1
     - include: expression-in-a-sequence
 
-  operators:
-    - match: '!==|[=!~<>]='
-      scope: keyword.operator.comparison.ahk
-    - match: (?:[-+/*^&|\.:]|>>>|<<|>>|//)=
-      scope: keyword.operator.assignment.ahk
-    - match: \+\+|--|//|\*\*|[-+/*]
-      scope: keyword.operator.arithmetic.ahk
-    - match: \?\?|&&|\|\||!|\b(?i:IS|OR|AND|NOT)\b
-      scope: keyword.operator.logical.ahk
-    - match: '>>>|>>|<<|[&|^~]'
-      scope: keyword.operator.bitwise.ahk
-    - match: '[<>=]'
-      scope: keyword.operator.comparison.ahk
-    - match: (?<={{space}})\.(?={{space}}|$)
-      scope: keyword.operator.concatenation.ahk
-
-  object-literal:
-    - match: \{
-      scope: punctuation.section.mapping.begin.ahk
-      push: object-literal-body
-
-  object-literal-body:
-    - meta_scope: meta.mapping.ahk
-    - match: \}
-      scope: punctuation.section.mapping.end.ahk
-      pop: 1
-    - include: comments
-    - match: (?={{mapping_key}})
-      push:
-        - object-literal-separator
-        - object-literal-value
-        - object-literal-key-value-separator
-        - object-literal-key
-    - include: object-literal-illegal
-
-  object-literal-key:
-    - meta_scope: meta.mapping.key.ahk
-    - clear_scopes: 1
-    - match: '{{mapping_key}}'
-      scope: meta.string.ahk string.unquoted.ahk
-      pop: 1
-
-  object-literal-key-value-separator:
-    - meta_scope: meta.mapping.ahk
-    - clear_scopes: 1
-    - include: comments
-    - match: ':'
-      scope: punctuation.separator.key-value.ahk
-      pop: 1
-
-  object-literal-value:
-    - meta_scope: meta.mapping.value.ahk
-    - clear_scopes: 1
-    - match: (?=[,}])
-      pop: 1
-    - include: expression-in-a-sequence
-    - include: object-literal-illegal
-
-  object-literal-separator:
-    - include: comments
-    - match: (?=\})
-      pop: 1
-    - match: ','
-      scope: punctuation.separator.sequence.ahk
-      pop: 1
-
-  object-literal-illegal:
-    - match: \S*
-      scope: invalid.illegal.mapping.ahk
-
   meta-class:
     - meta_include_prototype: false
     - meta_scope: meta.class.ahk
@@ -597,11 +607,11 @@ contexts:
   class-definitions:
     - match: class\b
       scope: keyword.declaration.class.ahk
-      push: [meta-class, class-body, class-inheritance, class-definition-name]
+      push: [meta-class, class-block, class-inheritance, class-definition-name]
 
   class-definition-name:
     - include: illegal-name
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: entity.name.class.ahk
       pop: 1
     - include: else-pop
@@ -613,19 +623,19 @@ contexts:
     - include: else-pop
 
   class-inheritance-name:
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: entity.other.inherited-class.ahk
       pop: 1
     - include: eol-pop
 
-  class-body:
+  class-block:
     - include: comments
     - match: \{
       scope: punctuation.section.block.begin.ahk
-      set: class-content
+      set: class-body
     - include: else-pop
 
-  class-content:
+  class-body:
     - meta_scope: meta.block.ahk
     - match: \}
       scope: punctuation.section.block.end.ahk
@@ -643,7 +653,7 @@ contexts:
     - include: immediately-pop
 
   expect-class-property:
-    - match: (?=^{{space}}*{{identifier_name}})
+    - match: (?=^{{space}}*{{identifier}})
       branch_point: class-property
       branch:
         - class-property-with-block
@@ -658,13 +668,13 @@ contexts:
       set: [meta-property, class-property-arrow, class-property-name]
 
   class-property-name:
-    - match: (?={{identifier_name}}{{space}}*:=)
+    - match: (?={{identifier}}{{space}}*:=)
       fail: class-property
-    - match: (?={{identifier_name}}\()
+    - match: (?={{identifier}}\()
       fail: class-property
-    - match: (?={{identifier_name}}{{space}}*{{identifier_name}})
+    - match: (?={{identifier}}{{space}}*{{identifier}})
       fail: class-property
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: entity.name.property.ahk
       set: class-property-parameter-list
     - match: \S
@@ -734,7 +744,7 @@ contexts:
         - include: eol-pop
 
   expect-function-call-or-declaration:
-    - match: (?={{identifier_name}}\()
+    - match: (?={{identifier}}\()
       branch_point: function-call-or-declaration
       branch:
         - function-call
@@ -743,7 +753,7 @@ contexts:
   function-call:
     - match: '{{builtin_variables}}\('
       fail: function-call-or-declaration
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       set:
         - check-function-declaration
         - function-call-argument-list
@@ -785,7 +795,7 @@ contexts:
   function-declaration:
     - match: (?:{{illegal_names}}|{{builtin_classes}}|{{builtin_exceptions}}|{{builtin_variables}})\(
       fail: function-call-or-declaration
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: meta.function.ahk entity.name.function.ahk
       set: function-parameter-list
 
@@ -814,7 +824,7 @@ contexts:
       scope: keyword.operator.reference.ahk
     - match: \?
       scope: storage.modifier.optional.ahk
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: variable.parameter.ahk
 
   function-parameter-assignment:
@@ -836,6 +846,38 @@ contexts:
       scope: punctuation.section.block.end.ahk
       pop: 1
     - include: statements
+
+  expect-label:
+    - match: (?=^{{space}}*{{identifier}}:(?![:=]){{space}}*(?:;|$))
+      push: [label-punctuation, label-name]
+
+  label-name:
+    - match: '{{identifier_part}}+{{identifier_break}}'
+      scope: entity.name.label.ahk
+      pop: 1
+
+  label-punctuation:
+    - match: ':'
+      scope: puncutation.separator.label.ahk
+      pop: 1
+
+  expect-assignment:
+    - match: (?={{space}}*:=)
+      push: assignment
+
+  assignment:
+    - match: :=
+      scope: keyword.operator.assignment.ahk
+      set: assignment-value
+
+  assignment-value:
+    - include: comments
+    - match: (?=\{)
+      set:
+        - include: object-literal
+        - include: immediately-pop
+    - match: (?=\S)
+      pop: 1
 
   meta-statement-break:
     - meta_include_prototype: false
@@ -891,7 +933,7 @@ contexts:
     - match: '{{space}}+'
       set:
         - include: loop-label-integer
-        - include: loop-label-name
+        - include: label-name
         - match: \S*$
           scope: invalid.illegal.label.ahk
           pop: 1
@@ -914,11 +956,6 @@ contexts:
     - include: loop-label-integer
     - include: loop-label-strings
     - include: else-pop
-
-  loop-label-name:
-    - match: '{{identifier_part}}+{{identifier_break}}'
-      scope: entity.name.label.ahk
-      pop: 1
 
   loop-label-integer:
     - match: '{{digits}}+{{identifier_break}}'
@@ -948,7 +985,7 @@ contexts:
       pop: 1
     - match: '{{space}}+'
       set:
-        - include: loop-label-name
+        - include: label-name
         - include: immediately-pop
     - match: \(
       scope: punctuation.section.group.begin.ahk
@@ -962,7 +999,7 @@ contexts:
     - include: else-pop
 
   goto-dynamic-label:
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: variable.other.readwrite.ahk
       pop: 1
 
@@ -1004,24 +1041,6 @@ contexts:
       pop: 1
     - match: \S
       fail: conditional-block
-
-  expect-assignment:
-    - match: (?={{space}}*:=)
-      push: assignment
-
-  assignment:
-    - match: :=
-      scope: keyword.operator.assignment.ahk
-      set: assignment-value
-
-  assignment-value:
-    - include: comments
-    - match: (?=\{)
-      set:
-        - include: object-literal
-        - include: immediately-pop
-    - match: (?=\S)
-      pop: 1
 
   immediately-pop:
     - meta_include_prototoype: false

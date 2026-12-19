@@ -23,14 +23,14 @@ contexts:
   # Unclosed /* comments out the remainder of the file.
   block-comment:
     - match: (?=^{{space}}*/\*)
-      push: block-comment-body
+      push: block-comment-start
 
-  block-comment-body:
+  block-comment-start:
     - match: /\*
       scope: punctuation.definition.comment.block.ahk
-      set: block-comment-content
+      set: block-comment-body
 
-  block-comment-content:
+  block-comment-body:
     - meta_include_prototype: false
     - meta_scope: comment.block.ahk
     - match: ^{{space}}*(\*/)|(\*/){{space}}*$

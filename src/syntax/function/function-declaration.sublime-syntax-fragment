@@ -7,7 +7,7 @@ contexts:
     - match: (?:{{illegal_names}}|{{builtin_classes}}|{{builtin_exceptions}}|{{builtin_variables}})\(
       fail: function-call-or-declaration
 
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: meta.function.ahk entity.name.function.ahk
       set: function-parameter-list
 
@@ -39,7 +39,7 @@ contexts:
       scope: keyword.operator.reference.ahk
     - match: \?
       scope: storage.modifier.optional.ahk
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: variable.parameter.ahk
 
   function-parameter-assignment:

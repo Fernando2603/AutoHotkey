@@ -126,7 +126,7 @@ a.%b%(x)[c].d
 ;^^^^^ source.ahk > meta.function-call.identifier.ahk > support.function.builtin.ahk
 
  A_Tab()
-;^^^^^ source.ahk > meta.function-call.identifier.ahk > support.variable.builtin.ahk > invalid.illegal.ahk
+;^^^^^ source.ahk > meta.function-call.identifier.ahk > support.variable.builtin.ahk > invalid.illegal.call.ahk
 
 a.Array()
 ; ^^^^^ source.ahk > meta.path.ahk > meta.function-call.identifier.ahk > variable.function.ahk - support

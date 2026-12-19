@@ -1,0 +1,5 @@
+%YAML 1.2
+---
+include:
+  - ./object-literal.sublime-syntax-fragment
+  - ./operators.sublime-syntax-fragment

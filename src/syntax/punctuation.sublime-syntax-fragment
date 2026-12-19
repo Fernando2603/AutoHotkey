@@ -35,3 +35,11 @@ contexts:
   group-or-pop:
     - include: group
     - include: immediately-pop
+
+  illegal-stray-block:
+    - match: \}
+      scope: invalid.illegal.stray.ahk
+
+  illegal-stray-group:
+    - match: \)
+      scope: invalid.illegal.stray.ahk

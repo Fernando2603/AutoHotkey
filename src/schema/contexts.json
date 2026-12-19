@@ -33,7 +33,7 @@
       "description": "comments.sublime-syntax-fragment"
     },
     {
-      "const": "block-comment-content",
+      "const": "block-comment-start",
       "description": "comments.sublime-syntax-fragment"
     },
     {
@@ -65,11 +65,11 @@
       "description": "function-call.sublime-syntax-fragment"
     },
     {
-      "const": "class-body",
+      "const": "class-block",
       "description": "class.sublime-syntax-fragment"
     },
     {
-      "const": "class-content",
+      "const": "class-body",
       "description": "class.sublime-syntax-fragment"
     },
     {
@@ -183,6 +183,10 @@
     {
       "const": "expect-function-call-or-declaration",
       "description": "function.sublime-syntax-fragment"
+    },
+    {
+      "const": "expect-label",
+      "description": "label.sublime-syntax-fragment"
     },
     {
       "const": "expect-line-comment-on-string",
@@ -321,6 +325,10 @@
       "description": "identifiers.sublime-syntax-fragment"
     },
     {
+      "const": "identifier-path-continuation-lookahead",
+      "description": "identifiers.sublime-syntax-fragment"
+    },
+    {
       "const": "identifier-path-name",
       "description": "identifiers.sublime-syntax-fragment"
     },
@@ -341,6 +349,14 @@
       "description": "illegal-name.sublime-syntax-fragment"
     },
     {
+      "const": "illegal-stray-block",
+      "description": "punctuation.sublime-syntax-fragment"
+    },
+    {
+      "const": "illegal-stray-group",
+      "description": "punctuation.sublime-syntax-fragment"
+    },
+    {
       "const": "integer",
       "description": "numbers.sublime-syntax-fragment"
     },
@@ -351,6 +367,14 @@
     {
       "const": "item-access-body",
       "description": "item-access.sublime-syntax-fragment"
+    },
+    {
+      "const": "label-name",
+      "description": "label.sublime-syntax-fragment"
+    },
+    {
+      "const": "label-punctuation",
+      "description": "label.sublime-syntax-fragment"
     },
     {
       "const": "line-comment",
@@ -374,10 +398,6 @@
     },
     {
       "const": "loop-label-integer",
-      "description": "loop-label.sublime-syntax-fragment"
-    },
-    {
-      "const": "loop-label-name",
       "description": "loop-label.sublime-syntax-fragment"
     },
     {
@@ -495,10 +515,6 @@
     {
       "const": "operators",
       "description": "operators.sublime-syntax-fragment"
-    },
-    {
-      "const": "path-continuation-lookahead",
-      "description": "identifiers.sublime-syntax-fragment"
     },
     {
       "const": "primitives",

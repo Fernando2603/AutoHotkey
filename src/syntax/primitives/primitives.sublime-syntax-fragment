@@ -18,7 +18,7 @@ contexts:
     - match: (?=\s+;)
       pop: 1
 
-    - match: (?={{space}}*)(:=)
+    - match: :=
       scope: invalid.illegal.assignment.ahk
       pop: 1
 

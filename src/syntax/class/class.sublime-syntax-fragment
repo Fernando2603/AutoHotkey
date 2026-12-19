@@ -11,14 +11,14 @@ contexts:
       scope: keyword.declaration.class.ahk
       push:
         - meta-class
-        - class-body
+        - class-block
         - class-inheritance
         - class-definition-name
 
   class-definition-name:
     - include: illegal-name
 
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: entity.name.class.ahk
       pop: 1
 
@@ -32,21 +32,21 @@ contexts:
     - include: else-pop
 
   class-inheritance-name:
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: entity.other.inherited-class.ahk
       pop: 1
     - include: eol-pop
 
-  class-body:
+  class-block:
     - include: comments
 
     - match: \{
       scope: punctuation.section.block.begin.ahk
-      set: class-content
+      set: class-body
 
     - include: else-pop
 
-  class-content:
+  class-body:
     - meta_scope: meta.block.ahk
 
     - match: \}

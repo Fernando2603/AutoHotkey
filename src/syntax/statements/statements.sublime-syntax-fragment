@@ -1,5 +1,8 @@
 %YAML 1.2
 ---
 include:
+  - ./label.sublime-syntax-fragment
+  - ./assignment.sublime-syntax-fragment
+
   - ./flow-statements/flow-statements.sublime-syntax-fragment
   - ./conditional-statements.sublime-syntax-fragment

@@ -1,8 +1,5 @@
 %YAML 1.2
 ---
-variables:
-  mapping_key: '{{identifier_part}}+{{identifier_break}}'
-
 contexts:
   object-literal:
     - match: \{
@@ -18,7 +15,7 @@ contexts:
 
     - include: comments
 
-    - match: (?={{mapping_key}})
+    - match: (?={{property}})
       push:
         - object-literal-separator
         - object-literal-value
@@ -31,7 +28,7 @@ contexts:
     - meta_scope: meta.mapping.key.ahk
     - clear_scopes: 1
 
-    - match: '{{mapping_key}}'
+    - match: '{{property}}'
       scope: meta.string.ahk string.unquoted.ahk
       pop: 1
 

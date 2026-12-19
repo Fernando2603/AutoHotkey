@@ -12,14 +12,12 @@ first_line_match: '(?i:^{{space}}*\#requires{{space}}*\bautohotkey\b)'
 include:
   - ./punctuation.sublime-syntax-fragment
   - ./comments.sublime-syntax-fragment
+  - ./expression/expression.sublime-syntax-fragment
   - ./primitives/primitives.sublime-syntax-fragment
   - ./identifiers/identifiers.sublime-syntax-fragment
-  - ./operators.sublime-syntax-fragment
-  - ./object-literal.sublime-syntax-fragment
   - ./class/class.sublime-syntax-fragment
   - ./function/function.sublime-syntax-fragment
   - ./statements/statements.sublime-syntax-fragment
-  - ./assignment.sublime-syntax-fragment
 
 contexts:
   main:
@@ -28,6 +26,7 @@ contexts:
 
   statements:
     - include: expect-assignment
+    - include: expect-label
     - include: class-definitions
     - include: flow-statements
     - include: conditional-statements
@@ -60,3 +59,5 @@ contexts:
     - include: object-literal
     - include: primitives
     - include: operators
+    - include: illegal-stray-block
+    - include: illegal-stray-group

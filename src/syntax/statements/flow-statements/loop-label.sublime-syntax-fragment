@@ -8,7 +8,7 @@ contexts:
     - match: '{{space}}+'
       set:
         - include: loop-label-integer
-        - include: loop-label-name
+        - include: label-name
 
         - match: \S*$
           scope: invalid.illegal.label.ahk
@@ -40,11 +40,6 @@ contexts:
     - include: loop-label-integer
     - include: loop-label-strings
     - include: else-pop
-
-  loop-label-name:
-    - match: '{{identifier_part}}+{{identifier_break}}'
-      scope: entity.name.label.ahk
-      pop: 1
 
   loop-label-integer:
     - match: '{{digits}}+{{identifier_break}}'

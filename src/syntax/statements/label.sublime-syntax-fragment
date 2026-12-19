@@ -1,0 +1,16 @@
+%YAML 1.2
+---
+contexts:
+  expect-label:
+    - match: (?=^{{space}}*{{identifier}}:(?![:=]){{space}}*(?:;|$))
+      push: [label-punctuation, label-name]
+
+  label-name:
+    - match: '{{identifier_part}}+{{identifier_break}}'
+      scope: entity.name.label.ahk
+      pop: 1
+
+  label-punctuation:
+    - match: ':'
+      scope: puncutation.separator.label.ahk
+      pop: 1

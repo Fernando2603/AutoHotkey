@@ -16,25 +16,26 @@ variables:
   identifier_start: (?:[_a-zA-Z\P{ASCII}])
   identifier_part: (?:[_a-zA-Z0-9\P{ASCII}])
   identifier_break: (?!{{identifier_part}})
-  identifier_name: (?:{{identifier_start}}{{identifier_part}}*{{identifier_break}})
-  path_dot_ahead: '{{space}}*(?=\.({{member_name}}|%))'
+  identifier: (?:{{identifier_start}}{{identifier_part}}*{{identifier_break}})
+  property: (?:{{identifier_part}}+{{identifier_break}})
+  path_dot_ahead: '{{space}}*(?=\.({{property}}|%))'
 
 contexts:
   identifiers:
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       branch_point: identifier-without-path
       branch:
         - identifier
         - identifier-path
 
   identifier:
-    - match: (?={{identifier_name}}\()
+    - match: (?={{identifier}}\()
       set:
         - maybe-identifier-path
         - function-call-argument-list
         - identifier-name
 
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       set:
         - maybe-identifier-path
         - after-expression
@@ -66,7 +67,7 @@ contexts:
   identifier-path:
     - meta_scope: meta.path.ahk
 
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       push:
         - identifier-path-continuation
         - after-expression
@@ -77,20 +78,20 @@ contexts:
   identifier-path-content:
     - include: line-comment
 
-    - match: (?={{identifier_name}})
+    - match: (?={{identifier}})
       set:
         - identifier-path-continuation
         - after-expression
         - identifier-path-name
 
-    - match: '{{space}}*(\.)(?={{member_name}}|%)'
+    - match: '{{space}}*(\.)(?={{property}}|%)'
       captures:
         1: punctuation.accessor.dot.ahk
       set:
         - identifier-path-continuation
         - member-access
 
-    - match: (?={{member_name}}\()
+    - match: (?={{property}}\()
       set:
         - identifier-path-continuation
         - function-call-argument-list
@@ -105,16 +106,16 @@ contexts:
     - match: (?={{space}}*(?:;|$))
       branch_point: path-continuation
       branch:
-        - path-continuation-lookahead
+        - identifier-path-continuation-lookahead
         - immediately-pop-2
 
     - include: immediately-pop
 
-  path-continuation-lookahead:
+  identifier-path-continuation-lookahead:
     - include: line-comment
 
     - match: \s*$
-      set: path-continuation-lookahead
+      set: identifier-path-continuation-lookahead
 
     - match: (?={{path_dot_ahead}})
       pop: 1
@@ -162,11 +163,11 @@ contexts:
       pop: 1
 
   generic-name:
-    - match: '{{identifier_name}}(?=\()'
+    - match: '{{identifier}}(?=\()'
       scope: variable.function.ahk
       pop: 1
 
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: variable.other.readwrite.ahk
       pop: 1
 

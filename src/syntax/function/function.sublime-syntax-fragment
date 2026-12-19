@@ -6,7 +6,7 @@ include:
 
 contexts:
   expect-function-call-or-declaration:
-    - match: (?={{identifier_name}}\()
+    - match: (?={{identifier}}\()
       branch_point: function-call-or-declaration
       branch:
         - function-call

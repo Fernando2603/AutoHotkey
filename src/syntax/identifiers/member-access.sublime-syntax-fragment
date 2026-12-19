@@ -1,8 +1,5 @@
 %YAML 1.2
 ---
-variables:
-  member_name: (?:{{identifier_part}}+{{identifier_break}})
-
 contexts:
   member-access:
     - match: '%'
@@ -11,13 +8,13 @@ contexts:
         - after-expression
         - dynamic-deref
 
-    - match: (?={{member_name}}\()
+    - match: (?={{property}}\()
       set:
         - after-expression
         - function-call-argument-list
         - member-name
 
-    - match: (?={{member_name}})
+    - match: (?={{property}})
       set:
         - after-expression
         - member-name
@@ -33,10 +30,10 @@ contexts:
     - include: expression-in-a-group
 
   member-name:
-    - match: '{{member_name}}(?=\()'
+    - match: '{{property}}(?=\()'
       scope: variable.function.ahk
       pop: 1
 
-    - match: '{{member_name}}'
+    - match: '{{property}}'
       scope: variable.other.readwrite.ahk
       pop: 1

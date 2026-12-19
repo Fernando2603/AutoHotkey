@@ -14,7 +14,7 @@ contexts:
 
     - match: '{{space}}+'
       set:
-        - include: loop-label-name
+        - include: label-name
         - include: immediately-pop
 
     - match: \(
@@ -30,6 +30,6 @@ contexts:
     - include: else-pop
 
   goto-dynamic-label:
-    - match: '{{identifier_name}}'
+    - match: '{{identifier}}'
       scope: variable.other.readwrite.ahk
       pop: 1
