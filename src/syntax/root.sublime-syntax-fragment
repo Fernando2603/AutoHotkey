@@ -12,7 +12,8 @@ first_line_match: '(?i:^{{space}}*\#requires{{space}}*\bautohotkey\b)'
 include:
   - ./punctuation.sublime-syntax-fragment
   - ./comments.sublime-syntax-fragment
-  - ./expression/expression.sublime-syntax-fragment
+  - ./object-literal.sublime-syntax-fragment
+  - ./operators.sublime-syntax-fragment
   - ./primitives/primitives.sublime-syntax-fragment
   - ./identifiers/identifiers.sublime-syntax-fragment
   - ./class/class.sublime-syntax-fragment
