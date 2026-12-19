@@ -1062,16 +1062,19 @@ contexts:
         - include: immediately-pop
 
   exception-catch-body:
-    - match: (?=\{)
+    - match: (?=\{|$)
       pop: 1
     - match: (?i:As)\b
       scope: keyword.control.exception.catch.as.ahk
       set:
         - include: generic-name
         - include: else-pop
+        - include: eol-pop
     - match: ','
       scope: punctuation.separator.sequence.ahk
       push:
+        - match: (?=(?i:As)|\{)
+          pop: 1
         - match: '{{builtin_exceptions}}{{identifier_break}}'
           scope: support.class.exception.ahk
           pop: 1
